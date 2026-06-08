@@ -1,0 +1,6 @@
+{
+  "name": "Crystal Mahmouz - Admin & Catalog",
+  "description": "Portail d'administration prestige et catalogue de luminaires haut de gamme pour Crystal Mahmouz - Agadir, avec synchronisation dynamique GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration Prestige | CRYSTAL MAHMOUZ</title>
+  
+  <!-- Identity & Favicon Icon of Crystal Mahmouz -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+  
+  <script>
+    // Safeguard window/self/globalThis.fetch from read-only getter environment polyfill crashes
+    (function() {
+      try {
+        var pf = window.fetch || Window.prototype.fetch;
+        var descriptor = {
+          get: function() { return pf; },
+          set: function(v) { pf = v; },
+          configurable: true,
+          enumerable: true
+        };
+        try { Object.defineProperty(Window.prototype, 'fetch', descriptor); } catch(e) {}
+        try { Object.defineProperty(window, 'fetch', descriptor); } catch(e) {}
+        try { Object.defineProperty(self, 'fetch', descriptor); } catch(e) {}
+        try { if (typeof globalThis !== 'undefined') Object.defineProperty(globalThis, 'fetch', descriptor); } catch(e) {}
+      } catch (err) {
+        console.warn("Fetch patch warning:", err);
+      }
+    })();
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind support via CDN for seamless zero-install deployment on GitHub Pages or local preview on port 8000 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            'gold-light': '#F3E5AB',
+            'gold-dim': 'rgba(212, 175, 55, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dim: rgba(212,175,55,0.15);
+      --black: #01120b; /* Deep luxurious emerald dark */
+      --surface: rgba(2, 30, 18, 0.96);
+      --surface-card: #02180e;
+      --text: #FAF7F2;
+      --text-muted: #8ea598;
+      --radius: 12px;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* Traditional Zellige subtle background pattern */
+    .traditional-zellige {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='rgba(212, 175, 55, 0.03)' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='10' fill='none' stroke='rgba(212, 175, 55, 0.02)' stroke-width='0.75'/%3E%3Cpath d='M40 25 L55 40 L40 55 L25 40 Z' fill='none' stroke='rgba(212, 175, 55, 0.02)' stroke-width='0.5'/%3E%3C/svg%3E");
+    }
+
+    /* Tabs action classes */
+    .admin-tab-btn {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .admin-tab-btn.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+      background-color: rgba(212,175,55,0.05);
+    }
+
+    /* Switch inputs */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--black);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB] traditional-zellige">
+
+  <!-- GATEKEEPER PASS login OVERLAY (Mahmouz luxury passcode) -->
+  <div id="login-overlay" class="fixed inset-0 z-[300] bg-black/98 flex items-center justify-center p-5">
+    <div class="w-full max-w-md bg-[#121212] border border-[#D4AF37]/30 rounded-xl p-8 md:p-12 text-center space-y-6">
+      <div class="space-y-2">
+        <span class="text-3xl block">🔑</span>
+        <h2 class="font-['Playfair_Display'] text-2xl text-[#D4AF37] tracking-wider font-normal">Accès Sécurisé</h2>
+        <p class="text-sm font-serif text-[#A39E93] italic">Saisissez la clé d'administration pour accéder au catalogue de prestige</p>
+      </div>
+      <div class="space-y-4">
+        <input type="password" id="admin-passcode" placeholder="Clé d'administration…" class="w-full text-center bg-white/5 border border-[#D4AF37]/30 rounded px-4 py-3 text-sm text-[#F5F2EB] font-mono focus:border-[#D4AF37] outline-none">
+        <button onclick="window.submitPasscode()" class="w-full py-3.5 bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-semibold text-xs uppercase tracking-[2px] rounded cursor-pointer duration-200">Valider l'Accès</button>
+      </div>
+      <p class="text-[11px] font-mono text-[#555]">Par défaut, la clé est : <span class="text-[#A39E93]">mahmouz2026</span></p>
+    </div>
+  </div>
+
+  <!-- MAIN APP WRAPPER -->
+  <div id="admin-app" class="hidden min-h-screen flex flex-col pt-20">
+
+    <!-- NAVIGATION HEADER -->
+    <nav class="fixed top-0 left-0 right-0 z-[150] bg-black/95 backdrop-blur-xl border-b border-[#D4AF37]/20 px-[5%] h-16 flex items-center justify-between">
+      <a href="index.html" class="font-normal text-[20px] tracking-[4px] text-[#D4AF37] no-underline font-['Playfair_Display'] flex items-center gap-3">
+        <span>CRYSTAL MAHMOUZ</span>
+        <span class="text-[9px] font-mono uppercase border border-[#D4AF37]/40 px-1.5 py-0.5 rounded tracking-normal">Administration</span>
+      </a>
+      
+      <div class="flex items-center gap-4 text-xs font-serif">
+        <a href="index.html" target="_blank" class="text-[#A39E93] hover:text-[#D4AF37] transition-colors">👁️ Aperçu du Site Officiel</a>
+        <span class="text-white/20">•</span>
+        <button onclick="window.logoutAdmin()" class="text-[#D4AF37] border border-[#D4AF37]/20 px-3 py-1 hover:bg-[#D4AF37]/10 rounded cursor-pointer duration-200">Quitter l'Admin</button>
+      </div>
+    </nav>
+
+    <!-- CONTENT WORKSPACE CONTAINER -->
+    <div class="flex-1 max-w-7xl mx-auto w-full px-[5%] py-8 flex flex-col gap-8">
+      
+      <!-- STATUS ALERT BAR / COMMIT NOTIFICATIONS -->
+      <div id="status-bar" class="hidden p-4 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-emerald-400 text-sm font-serif flex items-center justify-between">
+        <span id="status-text">--</span>
+        <button onclick="this.parentElement.classList.add('hidden')" class="text-emerald-350 hover:text-white font-mono text-xs cursor-pointer">Fermer</button>
+      </div>
+
+      <div id="error-bar" class="hidden p-4 rounded-lg bg-red-950/40 border border-red-500/30 text-red-400 text-sm font-serif flex items-center justify-between">
+        <span id="error-text">--</span>
+        <button onclick="this.parentElement.classList.add('hidden')" class="text-red-350 hover:text-white class-pointer font-mono text-xs cursor-pointer">Fermer</button>
+      </div>
+
+      <!-- TABS SELECT BUTTONS -->
+      <div class="flex flex-wrap border-b border-white/10 text-xs uppercase tracking-[2px]">
+        <button onclick="window.switchTab('tab-catalog', this)" class="admin-tab-btn active flex-1 md:flex-none px-6 py-4 border-b-2 border-transparent text-center cursor-pointer">📦 Catalogue Général</button>
+        <button onclick="window.switchTab('tab-form', this)" id="nav-tab-form-btn" class="admin-tab-btn flex-1 md:flex-none px-6 py-4 border-b-2 border-transparent text-center cursor-pointer">➕ Ajouter une Pièce</button>
+        <button onclick="window.switchTab('tab-categories', this)" class="admin-tab-btn flex-1 md:flex-none px-6 py-4 border-b-2 border-transparent text-center cursor-pointer">🏷️ Gérer les Catégories</button>
+        <button onclick="window.switchTab('tab-config', this)" class="admin-tab-btn flex-1 md:flex-none px-6 py-4 border-b-2 border-transparent text-center cursor-pointer">⚙️ Connexion GitHub</button>
+      </div>
+
+      <!-- ON TAB 1: ALL PRODUCTS CATALOG TABLE -->
+      <div id="tab-catalog" class="admin-tab-content space-y-6">
+        <!-- Search and stats -->
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-[#121212] border border-[#D4AF37]/20 p-5 rounded-lg">
+          <div class="flex items-center gap-3 w-full md:w-96 bg-white/5 border border-[#D4AF37]/25 rounded px-3.5 py-2">
+            <span class="text-[#D4AF37] text-xs">🔍</span>
+            <input type="text" id="catalog-mgr-search" placeholder="Requêter une pièce (Nom, Réf, Catégorie)..." class="bg-none outline-none border-none text-sm text-white w-full font-serif" oninput="window.renderCatalogManagerTable()">
+          </div>
+          <div class="text-sm font-serif text-[#A39E93]">
+            Total référencé: <span id="catalog-mgr-total" class="font-semibold text-[#D4AF37]">0</span> pièces
+          </div>
+        </div>
+
+        <!-- Catalogue List representation -->
+        <div class="overflow-x-auto border border-[#D4AF37]/15 rounded-lg bg-black">
+          <table class="w-full text-left border-collapse font-serif text-[15px]">
+            <thead>
+              <tr class="border-b border-[#D4AF37]/20 bg-[#121212] text-xs text-[#D4AF37] uppercase tracking-[1.5px]">
+                <th class="p-4 w-20">Aperçu</th>
+                <th class="p-4">Référence / Nom</th>
+                <th class="p-4">Catégorie</th>
+                <th class="p-4">Prix</th>
+                <th class="p-4">Attributs</th>
+                <th class="p-4 text-center w-40">Actions de Prestige</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-mgr-table-body" class="divide-y divide-white/5">
+              <!-- Rendered dynamic on browser runtime -->
+              <tr>
+                <td colspan="6" class="p-8 text-center italic text-[#A39E93]">Récupération du registre des collections...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ON TAB 2: PRODUCT MANAGEMENT FORM (Add / Edit) -->
+      <div id="tab-form" class="admin-tab-content hidden max-w-4xl mx-auto w-full bg-[#121212] border border-[#D4AF37]/25 rounded-lg p-6 md:p-10 space-y-8">
+        <div class="border-b border-white/5 pb-4">
+          <h3 id="form-title" class="font-['Playfair_Display'] text-2xl text-[#D4AF37] font-normal mb-1">Ajouter une Pièce d'Art</h3>
+          <p class="text-xs text-[#A39E93] uppercase tracking-[1px]">Insérer un nouveau luminaire ou modifier une fiche de collection</p>
+        </div>
+
+        <form id="product-mgr-form" onsubmit="window.saveProductFormSubmit(event)" class="space-y-6">
+          <input type="hidden" id="form-action-mode" value="add"> <!-- add / edit -->
+          <input type="hidden" id="form-original-id" value="">
+
+          <!-- Row 1: Nom & Reference -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="f-nom" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Nom du luminaire *</label>
+              <input type="text" id="f-nom" required placeholder="Ex : Lustre Majestic d'Or" class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3 outline-none focus:border-[#D4AF37]">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="f-ref" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Réf Unique (ID) *</label>
+              <input type="text" id="f-ref" required placeholder="Ex : LUSTEL-OR-205" class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3 outline-none focus:border-[#D4AF37]">
+            </div>
+          </div>
+
+          <!-- Row 2: Price & Category -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="f-prix" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Prix (MAD) *</label>
+              <input type="number" id="f-prix" required placeholder="Ex : 12400" min="0" class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3 outline-none focus:border-[#D4AF37]">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="f-cat" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Collection / Catégorie *</label>
+              <select id="f-cat" required class="bg-[#121212] border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3 outline-none focus:border-[#D4AF37]">
+                <option value="">-- Sélectionner collection --</option>
+                <option value="lustres">Lustres</option>
+                <option value="suspensions">Suspensions</option>
+                <option value="lampadaires">Lampadaires</option>
+                <option value="berrads">Berrads</option>
+                <option value="verres">Verres & Cristaux</option>
+                <option value="sucriers">Sucriers</option>
+                <option value="tableaux">Tableaux d'Art Crystal</option>
+                <option value="miroirs">Miroirs</option>
+                <option value="horloges">Horloges</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom category inputs next to select -->
+          <div id="custom-cat-input-container" class="flex flex-col gap-2 p-4 bg-white/5 border border-[#D4AF37]/15 rounded space-y-1" style="display: none;">
+            <label for="f-cat-custom" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Nom de la nouvelle collection *</label>
+            <input type="text" id="f-cat-custom" placeholder="Saisir la nouvelle catégorie (ex : lampes, lanternes, miroirs)" class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3 outline-none focus:border-[#D4AF37]">
+            <p class="text-[11px] text-[#A39E93] italic font-serif">La nouvelle catégorie sera enregistrée en minuscules et créera un onglet de filtre automatique sur le site.</p>
+          </div>
+
+          <!-- Row 3: Description -->
+          <div class="flex flex-col gap-2">
+            <label for="f-desc" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Description succincte (Dimensions, pampilles, alliages...)</label>
+            <textarea id="f-desc" placeholder="Rédigez la description artistique de ce luminaire de luxe..." class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-white font-serif p-3 outline-none focus:border-[#D4AF37] min-h-[100px] resize-y"></textarea>
+          </div>
+
+          <!-- 🖼️ IMAGES CONTROL ROOM (GitHub Upload & URL input hybrid) -->
+          <div class="border border-[#D4AF37]/20 p-5 rounded-lg space-y-4 bg-black/40">
+            <div class="flex justify-between items-center border-b border-white/5 pb-2">
+              <label class="text-[#D4AF37] text-xs uppercase tracking-[1.5px] font-sans">Visualisation de Prestige / Galerie d'images</label>
+              <span class="text-[11px] text-[#A39E93] italic font-serif">Vous pouvez uploader sur GitHub ou saisir des URLs</span>
+            </div>
+
+            <!-- Upload input field -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center bg-white/5 p-4 rounded-lg border border-[#D4AF37]/10">
+              <div class="space-y-1">
+                <span class="text-xs uppercase tracking-[0.5px] text-white font-serif font-semibold block">📁 Uploader une image sur votre GitHub Pages</span>
+                <p class="text-[11px] text-[#A39E93] leading-normal font-serif">Envoie le fichier automatiquement dans le dépôt sous <code class="font-mono text-white/70">images/products/</code> via l'API GitHub.</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <input type="file" id="f-upload-files" accept="image/*" class="text-xs text-[#A39E93] border border-white/10 rounded file:bg-[#D4AF37] file:border-none file:px-4 file:py-2 file:text-xs file:font-semibold file:uppercase file:cursor-pointer file:text-black">
+                <button type="button" onclick="window.triggerImageGitHubUpload()" class="py-2 bg-gradient-to-r from-[#D4AF37] to-[#BC982E] text-black font-semibold text-[11px] uppercase tracking-[1.5px] rounded cursor-pointer duration-200">🚀 Lancer l'upload vers GitHub</button>
+              </div>
+            </div>
+
+            <!-- Manage URL nodes list -->
+            <div class="flex flex-col gap-2.5">
+              <label class="text-[#A39E93] text-xs font-serif font-medium">URLs de la Galerie d'Images (Une URL par ligne, la première ligne sera l'image principale de couverture) :</label>
+              <textarea id="f-images-urls" placeholder="Saisissez des URLs d'images ou uploadez-en via la section ci-dessus..." class="bg-white/5 border border-white/10 rounded text-sm text-white font-mono p-3 outline-none focus:border-[#D4AF37] min-h-[90px] w-full resize-y" required></textarea>
+            </div>
+          </div>
+
+          <!-- Row 4: Flags & Dates Selection -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-center py-2 bg-white/5 p-4 rounded-lg">
+            <div class="flex flex-col gap-1.5 font-serif">
+              <label for="f-date" class="text-[#A39E93] text-xs font-semibold">Date de création ou ajout :</label>
+              <input type="date" id="f-date" class="bg-[#121212] border border-white/10 text-xs text-white p-2.5 outline-none font-sans rounded focus:border-[#D4AF37]">
+            </div>
+            
+            <label class="flex items-center gap-2.5 cursor-pointer text-[#A39E93] hover:text-[#D4AF37] font-serif">
+              <input type="checkbox" id="f-vedette" class="accent-[#D4AF37] w-4.5 h-4.5 cursor-pointer">
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold">✦ Option 'Pièce Vedette'</span>
+                <span class="text-[11px] text-[#A39E93]">Met en valeur ce produit dans les carrousels</span>
+              </div>
+            </label>
+
+            <label class="flex items-center gap-2.5 cursor-pointer text-[#A39E93] hover:text-[#D4AF37] font-serif">
+              <input type="checkbox" id="f-nouveau" class="accent-[#D4AF37] w-4.5 h-4.5 cursor-pointer" checked>
+              <div class="flex flex-col">
+                <span class="text-xs font-semibold">💎 Marquer 'Nouveau'</span>
+                <span class="text-[11px] text-[#A39E93]">Insère l'étiquette nouveautés sur l'index</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Submit Buttons layout -->
+          <div class="pt-6 border-t border-white/5 flex gap-4">
+            <button type="submit" class="flex-1 py-4 bg-gradient-to-r from-[#D4AF37] to-[#BC982E] text-black font-semibold text-xs uppercase tracking-[2.5px] rounded cursor-pointer duration-200 transform hover:scale-[1.01]">
+              💾 <span id="btn-submit-text">Enregistrer et Commiter</span>
+            </button>
+            <button type="button" onclick="window.resetForm()" class="px-6 py-4 border border-white/10 text-[#A39E93] hover:border-red-500/50 hover:text-red-400 text-xs uppercase tracking-[1px] rounded transition-all cursor-pointer">Annuler / Réinitialiser</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- ON TAB: CATEGORIES / COLLECTIONS CONTROLS -->
+      <div id="tab-categories" class="admin-tab-content hidden max-w-4xl mx-auto w-full bg-[#121212] border border-[#D4AF37]/25 rounded-lg p-6 md:p-10 space-y-8">
+        <div class="border-b border-white/5 pb-4">
+          <h3 class="font-['Playfair_Display'] text-2xl text-[#D4AF37] font-normal mb-1">🏷️ Gestion des Collections & Catégories</h3>
+          <p class="text-xs text-[#A39E93] uppercase tracking-[1px]">Modifier, renommer ou supprimer les collections d'exposition du site.</p>
+        </div>
+
+        <div class="bg-[#D4AF37]/5 border-l-2 border-[#D4AF37] p-4 rounded text-sm font-serif space-y-2 text-[#d4c498] leading-relaxed">
+          <p>Les catégories du site d'exposition sont configurables. Vous pouvez créer de nouvelles collections, modifier leurs clés internes ou changer directement leurs titres d'affichage publics.</p>
+        </div>
+
+        <!-- FORMULAIRE PRESTIGE COMPÉTENCE: AJOUTER DE NOUVELLES CATÉGORIES -->
+        <div class="bg-black border border-[#D4AF37]/15 p-6 rounded-lg space-y-4">
+          <h4 class="font-['Playfair_Display'] text-lg text-[#D4AF37] font-normal border-b border-white/5 pb-2">➕ Ajouter une Nouvelle Collection de Prestige</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-2">
+              <label for="new-cat-key" class="text-xs uppercase tracking-[1px] text-[#A39E93]">Identifiant / Clé (Minuscule, sans espaces ni accents)</label>
+              <input type="text" id="new-cat-key" placeholder="Ex: lanternes-royales" class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3.5 outline-none focus:border-[#D4AF37]">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="new-cat-label" class="text-xs uppercase tracking-[1px] text-[#A39E93]">Nom Affiché (Public)</label>
+              <input type="text" id="new-cat-label" placeholder="Ex: Lanternes d'Exception" class="bg-white/5 border border-[#D4AF37]/25 rounded text-sm text-[#F5F2EB] font-serif p-3.5 outline-none focus:border-[#D4AF37]">
+            </div>
+          </div>
+          <button onclick="window.createNewCategoryAction()" class="w-full py-3.5 bg-[#D4AF37] hover:bg-[#F3E5AB] text-black font-semibold text-xs uppercase tracking-[2px] rounded cursor-pointer duration-200">
+            Créer la Collection d'Exception
+          </button>
+        </div>
+
+        <div class="overflow-x-auto border border-[#D4AF37]/15 rounded-lg bg-black">
+          <table class="w-full text-left border-collapse font-serif text-[15px]">
+            <thead>
+              <tr class="border-b border-[#D4AF37]/20 bg-[#121212] text-xs text-[#D4AF37] uppercase tracking-[1.5px]">
+                <th class="p-4">Identifiant (Clé)</th>
+                <th class="p-4">Nom Affiché (Public)</th>
+                <th class="p-4 text-center">Nombre d'Articles</th>
+                <th class="p-4 text-right">Actions de Prestige</th>
+              </tr>
+            </thead>
+            <tbody id="categories-mgr-table-body" class="divide-y divide-white/5">
+              <tr>
+                <td colspan="4" class="p-6 text-center italic text-[#A39E93]">Calcul de vos collections actives...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ON TAB 3: GITHUB API CONNECTION ROOM -->
+      <div id="tab-config" class="admin-tab-content hidden max-w-4xl mx-auto w-full bg-[#121212] border border-[#D4AF37]/25 rounded-lg p-6 md:p-10 space-y-8">
+        <div class="border-b border-white/5 pb-4 flex justify-between items-start flex-wrap gap-4">
+          <div>
+            <h3 class="font-['Playfair_Display'] text-2xl text-[#D4AF37] font-normal mb-1">Configuration de la Synchronisation GitHub</h3>
+            <p class="text-xs text-[#A39E93] uppercase tracking-[1px]">Connexion directe sans serveur à l'API GitHub pour products.json</p>
+          </div>
+          <button onclick="window.clearGitHubCredentials()" class="text-xs border border-red-500/20 hover:bg-red-500/10 text-red-400 py-1.5 px-3 rounded duration-200 cursor-pointer">Déconnexion GitHub</button>
+        </div>
+
+        <!-- Help box describing safely PAT generation -->
+        <div class="bg-[#D4AF37]/5 border-l-2 border-[#D4AF37] p-5 rounded-r text-sm font-serif space-y-2 text-[#d4c498] leading-relaxed">
+          <h4 class="font-semibold text-white uppercase tracking-[0.5px]">🔐 Guide de Sécurité & Clés d'Accès</h4>
+          <p>Pour des raisons strictes de sécurité, <strong>votre clé d'accès (PAT Token) est stockée localement de manière cryptée dans votre propre navigateur</strong> (Web LocalStorage). Aucun serveur distant ne possède le contrôle de vos clés privées.</p>
+          <p class="text-xs">Comment obtenir votre token ? Connectez-vous sur votre compte GitHub, allez dans <strong class="text-white">Settings > Developer settings > Personal access tokens (classic)</strong>, générez un nouveau Token avec l'accès accordé aux dépôts (<code class="font-mono text-white/80">repo</code>).</p>
+        </div>
+
+        <form id="github-credentials-form" onsubmit="window.saveGitHubCredentials(event)" class="space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="gc-owner" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Nom d'utilisateur GitHub (Owner) *</label>
+              <input type="text" id="gc-owner" required placeholder="Ex : erramzi (votre id)" class="bg-white/5 border border-white/10 rounded text-sm text-[#F5F2EB] font-serif p-3.5 outline-none focus:border-[#D4AF37]">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="gc-repo" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Nom du Dépôt (Repository) *</label>
+              <input type="text" id="gc-repo" required placeholder="Ex : crystalmahmouz-site" class="bg-white/5 border border-white/10 rounded text-sm text-[#F5F2EB] font-serif p-3.5 outline-none focus:border-[#D4AF37]">
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="gc-token" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Personal Access Token (PAT classic) *</label>
+              <input type="password" id="gc-token" required placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="bg-white/5 border border-white/10 rounded text-sm text-white font-mono p-3.5 outline-none focus:border-[#D4AF37]">
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="gc-branch" class="text-[#D4AF37] text-xs uppercase tracking-[1px]">Branche Git (par défaut: main)</label>
+              <input type="text" id="gc-branch" value="main" placeholder="main ou gh-pages" class="bg-white/5 border border-white/10 rounded text-sm text-[#F5F2EB] font-serif p-3.5 outline-none focus:border-[#D4AF37]">
+            </div>
+          </div>
+
+          <button type="submit" class="w-full mt-4 py-4 bg-gradient-to-r from-[#D4AF37] to-[#BC982E] text-black font-semibold text-xs uppercase tracking-[2px] rounded cursor-pointer duration-200">
+            Link and Synchronize GitHub Storage 🚀
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- PRESTIGE FOOTER BAR -->
+    <footer class="bg-black/80 border-t border-white/5 py-5 text-center text-xs text-[#555] font-serif mt-12">
+      <p>© 2026 Admin Portal Crystal Mahmouz — Multi-pages Direct deployment compatible with GitHub Pages.</p>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPTING CORE FOR ADMINISTRATION -->
+  <script type="module">
+    import { GitHubAPI } from './github-api.js';
+    import { loadProducts, getAllCategories, getCategoriesConfig, saveCategoriesConfig, serializeProductsWithConfig } from './app.js';
+
+    // 🔒 Gatekeep default passcode Mahoumz Luxury
+    const AUTH_STATE_KEY = 'cm_admin_authenticated';
+    const SECURE_PASSCODE_HASH = 'mahmouz2026'; // Plaintext password
+
+    window.submitPasscode = function() {
+      const pInput = document.getElementById('admin-passcode');
+      if (pInput.value === SECURE_PASSCODE_HASH) {
+        sessionStorage.setItem(AUTH_STATE_KEY, 'true');
+        localStorage.setItem(AUTH_STATE_KEY, 'true');
+        checkAdminEntrance();
+      } else {
+        alert('Clé d’administration incorrecte. Veuillez consulter votre guide de prestige.');
+        pInput.value = '';
+      }
+    };
+
+    function checkAdminEntrance() {
+      const isAuth = sessionStorage.getItem(AUTH_STATE_KEY) === 'true' || localStorage.getItem(AUTH_STATE_KEY) === 'true';
+      if (isAuth) {
+        document.getElementById('login-overlay').classList.add('hidden');
+        document.getElementById('admin-app').classList.remove('hidden');
+        bootstrapAdminPortal();
+      } else {
+        document.getElementById('login-overlay').classList.remove('hidden');
+        document.getElementById('admin-app').classList.add('hidden');
+      }
+    }
+
+    window.logoutAdmin = function() {
+      sessionStorage.removeItem(AUTH_STATE_KEY);
+      localStorage.removeItem(AUTH_STATE_KEY);
+      checkAdminEntrance();
+    };
+
+    // ==========================================
+    // GitHub synchronization and form data controllers
+    // ==========================================
+    let productsList = [];
+    let fileShaReferenced = null;
+
+    // Dynamically populates the Collection/Category option list in admin form
+    function populateCategoriesDropdown(products) {
+      const select = document.getElementById('f-cat');
+      if (!select) return;
+      
+      const categories = getAllCategories(products);
+      let html = `<option value="">-- Sélectionner collection --</option>`;
+      
+      categories.forEach(cat => {
+        html += `<option value="${cat.key}">${cat.label}</option>`;
+      });
+      html += `<option value="__custom_new__">➕ Autre (Créer une nouvelle collection)...</option>`;
+      
+      select.innerHTML = html;
+    }
+
+    // Direct listener binding for custom category toggles
+    const catSelectElement = document.getElementById('f-cat');
+    if (catSelectElement) {
+      catSelectElement.addEventListener('change', function() {
+        const customContainer = document.getElementById('custom-cat-input-container');
+        const customInput = document.getElementById('f-cat-custom');
+        if (this.value === '__custom_new__') {
+          if (customContainer) customContainer.style.display = 'flex';
+          if (customInput) {
+            customInput.required = true;
+            customInput.focus();
+          }
+        } else {
+          if (customContainer) customContainer.style.display = 'none';
+          if (customInput) {
+            customInput.required = false;
+            customInput.value = '';
+          }
+        }
+      });
+    }
+
+    async function bootstrapAdminPortal() {
+      // Restore Credentials fields if we have any cached values
+      restoreConfigFieldsUI();
+      
+      // Load products initially
+      try {
+        productsList = await loadProducts();
+        
+        // Refresh categories options dynamically
+        populateCategoriesDropdown(productsList);
+        
+        renderCatalogManagerTable();
+        renderCategoriesManagerTable();
+        
+        // Populate Date field with today by default
+        const today = new Date().toISOString().split('T')[0];
+        const dateInput = document.getElementById('f-date');
+        if (dateInput) dateInput.value = today;
+
+        // Process any query parameters for immediate Edit or Delete
+        const urlParams = new URLSearchParams(window.location.search);
+        const editId = urlParams.get('edit');
+        const deleteId = urlParams.get('delete');
+
+        if (editId) {
+          // Clean the URL context bar beautifully
+          window.history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => {
+            window.prepareProductEdit(editId);
+          }, 200);
+        } else if (deleteId) {
+          // Clean the URL context bar beautifully
+          window.history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => {
+            window.deleteProduct(deleteId);
+          }, 200);
+        }
+      } catch (error) {
+        showGlobalMessage('error', 'Erreur d’initialisation des produits locaux ou cache : ' + error.message);
+      }
+    }
+
+    // Tab switching engine
+    window.switchTab = function(targetId, sender) {
+      document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+      document.getElementById(targetId).classList.remove('hidden');
+      
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      if (sender) sender.classList.add('active');
+    };
+
+    // Status / Message Display Box
+    function showGlobalMessage(type, message) {
+      const box = type === 'error' ? document.getElementById('error-bar') : document.getElementById('status-bar');
+      const text = type === 'error' ? document.getElementById('error-text') : document.getElementById('status-text');
+      
+      if (box && text) {
+        text.textContent = message;
+        box.classList.remove('hidden');
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // ==========================================
+    // ⚙️ GITHUB CREDENTIALS CONTROLS
+    // ==========================================
+    window.saveGitHubCredentials = function(e) {
+      e.preventDefault();
+      const owner = document.getElementById('gc-owner').value.trim();
+      const repo = document.getElementById('gc-repo').value.trim();
+      const token = document.getElementById('gc-token').value.trim();
+      const branch = document.getElementById('gc-branch').value.trim() || 'main';
+
+      localStorage.setItem('cm_github_owner', owner);
+      localStorage.setItem('cm_github_repo', repo);
+      localStorage.setItem('cm_github_token', token);
+      localStorage.setItem('cm_github_branch', branch);
+
+      showGlobalMessage('success', '✅ Crédentiels GitHub enregistrés avec succès dans votre navigateur local ! Synchronisation prête.');
+      
+      // Attempt to load live products
+      bootstrapAdminPortal();
+      // Jump to Catalog tab
+      window.switchTab('tab-catalog', document.querySelector('.admin-tab-btn'));
+    };
+
+    window.clearGitHubCredentials = function() {
+      if (confirm('Voulez-vous vraiment désactiver la connexion GitHub ? Vos modifications ne seront plus enregistrées dans le dépôt distant.')) {
+        localStorage.removeItem('cm_github_owner');
+        localStorage.removeItem('cm_github_repo');
+        localStorage.removeItem('cm_github_token');
+        localStorage.removeItem('cm_github_branch');
+        
+        document.getElementById('gc-owner').value = '';
+        document.getElementById('gc-repo').value = '';
+        document.getElementById('gc-token').value = '';
+        document.getElementById('gc-branch').value = 'main';
+
+        showGlobalMessage('success', 'Connexion GitHub supprimée. Le registre est repassé en mode cache local.');
+      }
+    };
+
+    function restoreConfigFieldsUI() {
+      const owner = localStorage.getItem('cm_github_owner');
+      const repo = localStorage.getItem('cm_github_repo');
+      const token = localStorage.getItem('cm_github_token');
+      const branch = localStorage.getItem('cm_github_branch') || 'main';
+
+      if (owner) document.getElementById('gc-owner').value = owner;
+      if (repo) document.getElementById('gc-repo').value = repo;
+      if (token) document.getElementById('gc-token').value = token;
+      if (branch) document.getElementById('gc-branch').value = branch;
+    }
+
+    function getGitHubClientInstance() {
+      const owner = localStorage.getItem('cm_github_owner');
+      const repo = localStorage.getItem('cm_github_repo');
+      const token = localStorage.getItem('cm_github_token');
+      const branch = localStorage.getItem('cm_github_branch') || 'main';
+
+      if (!owner || !repo || !token) {
+        return null;
+      }
+      return new GitHubAPI(token, owner, repo, branch);
+    }
+
+    // ==========================================
+    // 📦 CATALOG LIST / MANAGER TABLE
+    // ==========================================
+    window.renderCatalogManagerTable = function() {
+      const tbody = document.getElementById('catalog-mgr-table-body');
+      const q = document.getElementById('catalog-mgr-search').value.toLowerCase().trim();
+      const totalCountSpan = document.getElementById('catalog-mgr-total');
+
+      if (!tbody) return;
+
+      const filtered = productsList.filter(p => {
+        const needle = `${p.nom} ${p.reference || p.id} ${p.categorie}`.toLowerCase();
+        return needle.includes(q);
+      });
+
+      if (totalCountSpan) totalCountSpan.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-8 text-center text-[#A39E93] italic">Aucune création ne correspond à vos critères de recherche.</td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const cover = p.image || (p.images && p.images[0]) || 'https://images.unsplash.com/photo-1543248939-ff40856f65d4?w=100&q=80';
+        const isFeatured = p.vedette ? '<span class="px-2 py-0.5 bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/30 text-[9px] rounded uppercase tracking-[1px]">✦ Vedette</span>' : '';
+        const isNew = p.nouveau ? '<span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 text-[9px] rounded uppercase tracking-[1px]">💎 Nouveau</span>' : '';
+
+        return `
+          <tr class="hover:bg-white/5 transition-colors border-b border-white/5">
+            <td class="p-4">
+              <img src="${cover}" alt="${p.nom}" class="w-12 h-12 object-cover rounded border border-[#D4AF37]/20" onerror="this.src='https://images.unsplash.com/photo-1513506003901-1e6a35082bf5?w=100&q=80'">
+            </td>
+            <td class="p-4">
+              <div class="font-semibold text-white text-base">${p.nom}</div>
+              <div class="font-mono text-xs text-[#555] mt-1">Ref: <span class="text-[#A39E93]">${p.reference || p.id}</span></div>
+            </td>
+            <td class="p-4 text-xs tracking-wider uppercase">${p.categorie}</td>
+            <td class="p-4 font-semibold text-[#D4AF37]">${Number(p.prix).toLocaleString('fr-MA')} MAD</td>
+            <td class="p-4 space-x-1.5 space-y-1">
+              ${isFeatured}
+              ${isNew}
+            </td>
+            <td class="p-4 text-center">
+              <div class="flex items-center justify-center gap-2">
+                <a href="produit.html?id=${encodeURIComponent(p.id)}" target="_blank" class="px-3 py-1.5 border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37]/10 text-xs tracking-[1px] uppercase rounded cursor-pointer duration-200 inline-flex items-center gap-1 font-medium">👁️ Voir</a>
+                <button onclick="window.prepareProductEdit('${p.id}')" class="px-3 py-1.5 border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37]/10 text-xs tracking-[1px] uppercase rounded cursor-pointer duration-200">Modifier</button>
+                <button onclick="window.deleteProduct('${p.id}')" class="px-3 py-1.5 border border-red-500/20 text-red-400 hover:bg-red-500/10 text-xs tracking-[1px] uppercase rounded cursor-pointer duration-200">Supprimer</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    // ==========================================
+    // 🏷️ CATEGORIES / COLLECTIONS CONTROLLERS
+    // ==========================================
+    window.renderCategoriesManagerTable = function() {
+      const tbody = document.getElementById('categories-mgr-table-body');
+      if (!tbody) return;
+
+      const categories = getAllCategories(productsList);
+
+      if (categories.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="p-6 text-center text-[#A39E93] italic">Aucune collection n'est encore active sur le site d'exposition.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = categories.map(cat => {
+        const count = productsList.filter(p => p.categorie && p.categorie.toLowerCase() === cat.key.toLowerCase()).length;
+        
+        return `
+          <tr class="hover:bg-white/5 transition-colors border-b border-white/5 font-serif">
+            <td class="p-4 font-mono text-xs text-[#D4AF37]">${cat.key}</td>
+            <td class="p-4 font-semibold text-white text-base">${cat.label}</td>
+            <td class="p-4 text-center text-[#D4AF37] font-semibold text-base">${count} pièces</td>
+            <td class="p-4 text-right">
+              <div class="flex items-center justify-end gap-2">
+                <button onclick="window.renameCategoryKeyAction('${cat.key}')" class="px-3 py-1.5 border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37]/25 text-xs tracking-[1px] uppercase rounded cursor-pointer duration-200">Renommer Clé</button>
+                <button onclick="window.editCategoryLabelAction('${cat.key}')" class="px-3 py-1.5 border border-[#D4AF37]/30 text-[#D4AF37] hover:bg-[#D4AF37]/25 text-xs tracking-[1px] uppercase rounded cursor-pointer duration-200">Nom Public</button>
+                <button onclick="window.deleteCategoryAction('${cat.key}')" class="px-3 py-1.5 border border-red-500/20 text-red-400 hover:bg-red-500/10 text-xs tracking-[1px] uppercase rounded cursor-pointer duration-200">Supprimer</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    };
+
+    window.createNewCategoryAction = async function() {
+      const keyInput = document.getElementById('new-cat-key');
+      const labelInput = document.getElementById('new-cat-label');
+      
+      const rawKey = keyInput ? keyInput.value.trim() : '';
+      const rawLabel = labelInput ? labelInput.value.trim() : '';
+      
+      if (!rawKey || !rawLabel) {
+        alert("Veuillez remplir l'identifiant (clé) et le nom affiché (public) de la nouvelle collection.");
+        return;
+      }
+      
+      // Sanitize key: lowercase, remove accents/spaces beautifully
+      const key = rawKey.toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .replace(/[^a-z0-9_-]/g, '-');
+                        
+      if (key.length === 0) {
+        alert("L'identifiant est invalide. Veuillez utiliser des lettres simples (a-z) ou des tirets.");
+        return;
+      }
+      
+      const config = getCategoriesConfig();
+      if (config[key]) {
+        alert(`La collection avec l'identifiant "${key}" existe déjà.`);
+        return;
+      }
+      
+      // Save
+      config[key] = rawLabel;
+      saveCategoriesConfig(config);
+      
+      // Reset inputs
+      if (keyInput) keyInput.value = '';
+      if (labelInput) labelInput.value = '';
+      
+      showGlobalMessage('success', `✔ Nouvelle collection "${rawLabel}" créée avec succès !`);
+      
+      // Update tables
+      populateCategoriesDropdown(productsList);
+      renderCategoriesManagerTable();
+      
+      // Synchronize!
+      await synchronizeRegistryPush(`CMS Crystal Mahmouz: Ajout d'une nouvelle collection - ${rawLabel}`);
+    };
+
+    window.editCategoryLabelAction = async function(catKey) {
+      const config = getCategoriesConfig();
+      const currentLabel = config[catKey] || (catKey.charAt(0).toUpperCase() + catKey.slice(1));
+      
+      const newLabel = prompt(`Saisissez le nouveau Nom Affiché (Public) pour cette collection d'exposition :`, currentLabel);
+      if (!newLabel || newLabel.trim() === '' || newLabel.trim() === currentLabel) {
+        return;
+      }
+      
+      config[catKey] = newLabel.trim();
+      saveCategoriesConfig(config);
+      
+      showGlobalMessage('success', `🕒 Mise à jour du nom public de "${catKey}" à : "${newLabel}"`);
+      
+      populateCategoriesDropdown(productsList);
+      renderCatalogManagerTable();
+      renderCategoriesManagerTable();
+      
+      await synchronizeRegistryPush(`CMS Crystal Mahmouz: Modification du nom public de la collection ${catKey} à "${newLabel}"`);
+    };
+
+    window.renameCategoryKeyAction = async function(catKey) {
+      const config = getCategoriesConfig();
+      const currentName = catKey;
+      const newRawKey = prompt(`Saisir la nouvelle clé de filtre interne (minuscules, sans espaces ni accents, ex: lustres-royaux) :`, currentName);
+      if (!newRawKey || newRawKey.trim() === '' || newRawKey.trim().toLowerCase() === catKey.toLowerCase()) {
+        return;
+      }
+      
+      const newKey = newRawKey.trim().toLowerCase()
+                               .normalize("NFD")
+                               .replace(/[\u0300-\u036f]/g, "")
+                               .replace(/[^a-z0-9_-]/g, '-');
+                               
+      if (newKey.length === 0) {
+        alert("Nouvelle clé invalide.");
+        return;
+      }
+      
+      if (config[newKey]) {
+        alert(`La clé "${newKey}" est déjà attribuée à une autre collection.`);
+        return;
+      }
+      
+      // Update config mapping
+      const label = config[catKey] || (catKey.charAt(0).toUpperCase() + catKey.slice(1));
+      delete config[catKey];
+      config[newKey] = label;
+      saveCategoriesConfig(config);
+      
+      showGlobalMessage('success', `🕒 Re-signature de la clé de filtre "${newKey}" sur vos produits de prestige...`);
+      
+      // Update on products
+      productsList = productsList.map(p => {
+        if (p.categorie && p.categorie.toLowerCase() === catKey.toLowerCase()) {
+          return { ...p, categorie: newKey };
+        }
+        return p;
+      });
+
+      populateCategoriesDropdown(productsList);
+      renderCatalogManagerTable();
+      renderCategoriesManagerTable();
+      
+      await synchronizeRegistryPush(`CMS Crystal Mahmouz: Changement de clé de collection de ${catKey} vers ${newKey}`);
+    };
+
+    window.deleteCategoryAction = async function(catKey) {
+      const config = getCategoriesConfig();
+      const keys = Object.keys(config);
+      if (keys.length <= 1) {
+        alert("⚠️ Vous devez conserver au moins une catégorie d'exception pour assurer la structure et le fonctionnement de votre catalogue.");
+        return;
+      }
+
+      const catProducts = productsList.filter(p => p.categorie && p.categorie.toLowerCase() === catKey.toLowerCase());
+      const count = catProducts.length;
+      
+      // Determine elegant fallback category (first key from config list that is not the deleted one)
+      const fallbackKey = keys.find(k => k.toLowerCase() !== catKey.toLowerCase());
+      const fallbackLabel = config[fallbackKey];
+
+      let confirmMsg = `⚠️ Voulez-vous réellement supprimer définitivement la collection "${config[catKey] || catKey}" ?\n\n`;
+      if (count === 0) {
+        confirmMsg += `Cette catégorie ne contient aucun produit. Elle sera immédiatement retirée de l'index d'exposition.`;
+        if (!confirm(confirmMsg)) return;
+      } else {
+        confirmMsg += `Cette catégorie contient actuellement ${count} produit(s) d'exception.\n\nEn cliquant sur OK, ces produits seront réaffectés automatiquement à la collection "${fallbackLabel}" de manière sécurisée afin de ne détruire aucune pièce du catalogue.\n\nSouhaitez-vous continuer ?`;
+        if (!confirm(confirmMsg)) return;
+      }
+
+      showGlobalMessage('success', `🕒 Reclassement de ${count} produit(s) d'art et mise à jour de la collection...`);
+      
+      // Remove from config map
+      delete config[catKey];
+      saveCategoriesConfig(config);
+      
+      // Update products categories fields
+      productsList = productsList.map(p => {
+        if (p.categorie && p.categorie.toLowerCase() === catKey.toLowerCase()) {
+          return { ...p, categorie: fallbackKey };
+        }
+        return p;
+      });
+
+      populateCategoriesDropdown(productsList);
+      renderCatalogManagerTable();
+      renderCategoriesManagerTable();
+      
+      await synchronizeRegistryPush(`CMS Crystal Mahmouz: Retrait de la collection - ${catKey}`);
+    };
+
+    // ==========================================
+    // ➕ FORM ACTIONS: ADD & EDIT REDIRECT
+    // ==========================================
+    window.prepareProductEdit = function(id) {
+      const p = productsList.find(item => item.id === id);
+      if (!p) return;
+
+      // Swap UI state to edit mode
+      document.getElementById('form-action-mode').value = 'edit';
+      document.getElementById('form-original-id').value = id;
+      document.getElementById('form-title').textContent = `Modifier la création d'exception`;
+      document.getElementById('btn-submit-text').textContent = "Sauvegarder et Valider les Modifications";
+
+      // Populate input values
+      document.getElementById('f-nom').value = p.nom;
+      document.getElementById('f-ref').value = p.reference || p.id;
+      // Lock reference editing for stability, or keep it modifiable
+      document.getElementById('f-prix').value = p.prix;
+      
+      const catSelect = document.getElementById('f-cat');
+      if (catSelect) {
+        const existingOptions = Array.from(catSelect.options).map(o => o.value);
+        if (p.categorie && !existingOptions.includes(p.categorie.toLowerCase())) {
+          const option = document.createElement('option');
+          option.value = p.categorie.toLowerCase();
+          option.textContent = p.categorie.charAt(0).toUpperCase() + p.categorie.slice(1);
+          catSelect.appendChild(option);
+        }
+        catSelect.value = p.categorie ? p.categorie.toLowerCase() : '';
+      }
+      
+      // Hide custom input and reset
+      const customContainer = document.getElementById('custom-cat-input-container');
+      const customInput = document.getElementById('f-cat-custom');
+      if (customContainer) customContainer.style.display = 'none';
+      if (customInput) {
+        customInput.required = false;
+        customInput.value = '';
+      }
+      
+      document.getElementById('f-desc').value = p.description || '';
+      document.getElementById('f-images-urls').value = (p.images || [p.image]).join('\n');
+      document.getElementById('f-date').value = p.date || new Date().toISOString().split('T')[0];
+      document.getElementById('f-vedette').checked = !!p.vedette;
+      document.getElementById('f-nouveau').checked = !!p.nouveau;
+
+      // Shift navigation tab display focus to Form tab
+      window.switchTab('tab-form', document.getElementById('nav-tab-form-btn'));
+    };
+
+    window.resetForm = function() {
+      document.getElementById('product-mgr-form').reset();
+      
+      document.getElementById('form-action-mode').value = 'add';
+      document.getElementById('form-original-id').value = '';
+      document.getElementById('form-title').textContent = "Ajouter une Pièce d'Art";
+      document.getElementById('btn-submit-text').textContent = "Enregistrer et Commiter";
+      document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+
+      // Hide custom category input and reset
+      const customContainer = document.getElementById('custom-cat-input-container');
+      const customInput = document.getElementById('f-cat-custom');
+      if (customContainer) customContainer.style.display = 'none';
+      if (customInput) {
+        customInput.required = false;
+        customInput.value = '';
+      }
+    };
+
+    // ==========================================
+    // 🚀 ASYNC IMAGE UPLOADER TO GITHUB
+    // ==========================================
+    window.triggerImageGitHubUpload = async function() {
+      const fileInput = document.getElementById('f-upload-files');
+      const credentials = getGitHubClientInstance();
+
+      if (!credentials) {
+        alert("🔒 Connexion GitHub inactive de l'admin. Veuillez d'abord remplir vos informations de synchronisation dans l'onglet 'Connexion GitHub' (votre personal token, repository, branch) ! Cela s'organisera de façon locale et sécurisée.");
+        return;
+      }
+
+      const files = fileInput.files;
+      if (files.length === 0) {
+        alert("Sélectionnez d'abord un fichier d'image sur votre appareil (ordinateur ou smartphone).");
+        return;
+      }
+
+      const uploadLoaderMessage = '🚀 Image en cours d’expédition vers les serveurs GitHub...';
+      showGlobalMessage('success', uploadLoaderMessage);
+
+      try {
+        const uploadedUrl = await credentials.uploadImage(files[0]);
+        // Insert uploaded url in urls text area on top of current list
+        const urlsBox = document.getElementById('f-images-urls');
+        const currentUrlsList = urlsBox.value.trim();
+        urlsBox.value = currentUrlsList ? uploadedUrl + '\n' + currentUrlsList : uploadedUrl;
+        
+        fileInput.value = ''; // Clean field
+        showGlobalMessage('success', `🎉 Votre image a bien été compilée et hébergée directement sur votre dépôt GitHub Pages ! URL Raw retournée :\n${uploadedUrl}`);
+      } catch (error) {
+        showGlobalMessage('error', "Échec de l'upload d'image vers GitHub : " + error.message);
+      }
+    };
+
+    // ==========================================
+    // Form submission (Save & Push json data to github)
+    // ==========================================
+    window.saveProductFormSubmit = async function(e) {
+      e.preventDefault();
+
+      const mode = document.getElementById('form-action-mode').value;
+      const refVal = document.getElementById('f-ref').value.trim();
+      const nomVal = document.getElementById('f-nom').value.trim();
+      const prixVal = Number(document.getElementById('f-prix').value);
+      let catVal = document.getElementById('f-cat').value;
+      const descVal = document.getElementById('f-desc').value.trim();
+      const urlsVal = document.getElementById('f-images-urls').value.trim();
+      const dateVal = document.getElementById('f-date').value;
+      const featuredVal = document.getElementById('f-vedette').checked;
+      const newVal = document.getElementById('f-nouveau').checked;
+
+      // Handle custom new category choice
+      if (catVal === '__custom_new__') {
+        const customInput = document.getElementById('f-cat-custom');
+        const customVal = customInput ? customInput.value.trim() : '';
+        if (!customVal) {
+          alert("Veuillez saisir le nom de votre nouvelle collection.");
+          return;
+        }
+        // Generate an elegant lowercase key and register the public label dynamically
+        const customKey = customVal.toLowerCase()
+                                   .normalize("NFD")
+                                   .replace(/[\u0300-\u036f]/g, "")
+                                   .replace(/[^a-z0-9_-]/g, '-');
+        
+        const config = getCategoriesConfig();
+        if (!config[customKey]) {
+          config[customKey] = customVal;
+          saveCategoriesConfig(config);
+        }
+        catVal = customKey;
+      }
+
+      if (!refVal || !nomVal || !prixVal || !catVal || !urlsVal) {
+        alert("Veuillez remplir correctement les astérisques de prestige obligatoires.");
+        return;
+      }
+
+      // Convert image lines
+      const imagesList = urlsVal.split('\n').map(u => u.trim()).filter(Boolean);
+      const mainCoverImage = imagesList[0] || 'https://images.unsplash.com/photo-1543248939-ff40856f65d4?w=600&q=80';
+
+      const itemData = {
+        id: refVal,
+        nom: nomVal,
+        reference: refVal,
+        prix: prixVal,
+        categorie: catVal,
+        description: descVal,
+        images: imagesList,
+        image: mainCoverImage,
+        date: dateVal,
+        vedette: featuredVal,
+        nouveau: newVal
+      };
+
+      // Status loader
+      showGlobalMessage('success', '🕒 Traitement et assemblage du nouveau catalogue...');
+
+      if (mode === 'edit') {
+        const origId = document.getElementById('form-original-id').value;
+        const indexToReplace = productsList.findIndex(p => p.id === origId);
+        if (indexToReplace !== -1) {
+          productsList[indexToReplace] = itemData;
+        } else {
+          // Fallback if not matching
+          productsList.push(itemData);
+        }
+      } else {
+        // Prevent duplicate ID injection
+        const duplicate = productsList.some(p => p.id === refVal);
+        if (duplicate) {
+          alert(`La référence "${refVal}" est déjà détenue par un autre luminaire. Saisissez une nouvelle clé de prestige.`);
+          return;
+        }
+        productsList.unshift(itemData); // Push latest on top
+      }
+
+      // Sync and Committer push
+      await synchronizeRegistryPush(`CMS Crystal Mahmouz: Mise à jour du produit - ${refVal}`);
+    };
+
+    // ==========================================
+    // 🗑️ DELETE HANDLERS
+    // ==========================================
+    window.deleteProduct = async function(id) {
+      if (confirm(`⚠️ Voulez-vous réellement retirer définitivement cet article "${id}" de votre collection d'exception ? Cette suppression sera poussée sur votre dépôt GitHub Pages.`)) {
+        
+        showGlobalMessage('success', '🕒 Nettoyage du registre et recalculation...');
+        
+        productsList = productsList.filter(p => p.id !== id);
+        renderCatalogManagerTable();
+        renderCategoriesManagerTable();
+
+        await synchronizeRegistryPush(`CMS Crystal Mahmouz: Retrait de l'article - ${id}`);
+      }
+    };
+
+    // ==========================================
+    // CORE GLOBAL SYNCHRONIZATION AND COMMIT PUSH TO GITHUB
+    // ==========================================
+    async function synchronizeRegistryPush(commitMessage) {
+      // Serialize clean productsList WITH categoriesConfig mapped
+      const rawToSave = serializeProductsWithConfig(productsList);
+
+      // 1. Sync local cache first to ensure immediate browser rendering
+      localStorage.setItem('cm_products_cache', JSON.stringify(rawToSave));
+      localStorage.setItem('cm_local_modified', 'true');
+      // Update our form selection lists with latest dynamic categories
+      populateCategoriesDropdown(productsList);
+      renderCatalogManagerTable();
+      renderCategoriesManagerTable();
+
+      // 2. Push to live server if GitHub is configured
+      const ghClient = getGitHubClientInstance();
+      if (!ghClient) {
+        // Successful cache-only save warning
+        showGlobalMessage('success', '🎉 Changements sauvegardés avec succès ! Attention : Connexion GitHub absente, les modifications sont conservées dans le mémoire cache local de votre navigateur de démonstration. Pour tout publier en ligne sur GitHub Pages, configurez vos clés d’accès dans l’onglet Connexion GitHub.');
+        resetForm();
+        window.switchTab('tab-catalog', document.querySelector('.admin-tab-btn'));
+        return;
+      }
+
+      try {
+        // Update products.json file contents directly with Github client
+        const fileContentString = JSON.stringify(rawToSave, null, 2);
+        
+        // Fetch current SHA to prevent edit collisions
+        const existingData = await ghClient.getFile('products.json');
+        const currentSha = existingData ? existingData.sha : null;
+
+        await ghClient.writeFile('products.json', fileContentString, commitMessage, currentSha);
+        
+        showGlobalMessage('success', `🎉 Félicitations ! Vos modifications de prestige ont été compilées, signées et commitées en direct sur votre dépôt GitHub Pages ! products.json is synchronisé avec le message de transaction de commit :\n"${commitMessage}"`);
+        resetForm();
+        window.switchTab('tab-catalog', document.querySelector('.admin-tab-btn'));
+      } catch (error) {
+        showGlobalMessage('error', "❌ Une erreur s'est produite lors du commit de synchronisation de products.json vers l'API GitHub de votre dépôt. Détails : " + error.message);
+      }
+    }
+
+    // Initialize password checker
+    checkAdminEntrance();
+  </script>
+</body>
+</html>

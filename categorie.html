@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collection | CRYSTAL MAHMOUZ — Tradition & Luminaires de Luxe</title>
+  <meta name="description" content="Découvrez nos collections d'exception chez Crystal Mahmouz Agadir.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <script>
+    // Safeguard window/self/globalThis.fetch from read-only Environments
+    (function() {
+      try {
+        var pf = window.fetch || Window.prototype.fetch;
+        var descriptor = {
+          get: function() { return pf; },
+          set: function(v) { pf = v; },
+          configurable: true,
+          enumerable: true
+        };
+        try { Object.defineProperty(Window.prototype, 'fetch', descriptor); } catch(e) {}
+        try { Object.defineProperty(window, 'fetch', descriptor); } catch(e) {}
+        try { Object.defineProperty(self, 'fetch', descriptor); } catch(e) {}
+        try { if (typeof globalThis !== 'undefined') Object.defineProperty(globalThis, 'fetch', descriptor); } catch(e) {}
+      } catch (err) {
+        console.warn("Fetch patch warning:", err);
+      }
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            'gold-light': '#F3E5AB',
+            'gold-dim': 'rgba(212, 175, 55, 0.15)',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            display: ['"Cinzel"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dim: rgba(212,175,55,0.15);
+      --black: #080808;
+      --surface: rgba(18,18,18,0.96);
+      --surface-card: #121212;
+      --text: #F5F2EB;
+      --text-muted: #A39E93;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .section-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 8px auto 24px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 3px;
+    }
+
+    .filter-btn {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-btn.active {
+      background-color: var(--gold);
+      color: #0c0c0c !important;
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
+
+  <!-- NAVIGATION -->
+  <nav class="fixed top-0 left-0 right-0 z-[150] bg-black/92 backdrop-blur-xl border-b border-[#D4AF37]/20 px-[5%] h-16 flex items-center justify-between transition-colors">
+    <div class="flex flex-col">
+      <a href="index.html" class="font-normal text-[20px] md:text-[23px] tracking-[4px] text-[#D4AF37] no-underline font-display">CRYSTAL MAHMOUZ</a>
+      <span class="text-[9px] uppercase tracking-[3px] text-[#A39E93] font-sans -mt-1 font-medium select-none">Maison d'Art & d'Orfèvrerie</span>
+    </div>
+    
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="index.html" class="text-xs uppercase tracking-[2px] text-[#A39E93] hover:text-[#D4AF37] transition-colors font-semibold">Accueil</a>
+      <a href="index.html#catalogue" class="text-xs uppercase tracking-[2px] text-[#A39E93] hover:text-[#D4AF37] transition-colors font-semibold">Collections</a>
+      <a href="index.html#contact" class="text-xs uppercase tracking-[2px] text-[#A39E93] hover:text-[#D4AF37] transition-colors font-semibold">Contact</a>
+    </div>
+
+    <div>
+      <a href="index.html" class="text-xs uppercase tracking-[1.5px] text-[#D4AF37] border border-[#D4AF37]/20 px-4 py-2 hover:bg-[#D4AF37]/10 rounded flex items-center gap-2 duration-300">
+        <span>❮</span> Retour Accueil
+      </a>
+    </div>
+  </nav>
+
+  <!-- BANNER EXCLUSIVE DE CATEGORIE -->
+  <section class="relative pt-32 pb-16 px-[5%] text-center border-b border-[#D4AF37]/15 bg-[#0a0a0a]">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.06)_0%,transparent_70%)]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto">
+      <span id="cat-breadcrumbs" class="text-[10px] tracking-[4px] uppercase text-[#D4AF37] block mb-2 font-medium">Collections de Prestige</span>
+      <h1 id="cat-title" class="font-display text-[36px] md:text-[54px] text-white font-normal leading-tight">Collection</h1>
+      <div class="section-line"></div>
+      <p id="cat-description" class="text-base md:text-lg text-[#A39E93] italic font-serif max-w-2xl mx-auto">
+        Découvrez nos créations d'orfèvrerie uniques et faites à la main.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION WITH INTERACTIVE CATALOG FILTERING AND PAGINATION -->
+  <section class="py-12 px-[5%] min-h-[600px] max-w-7xl mx-auto">
+    
+    <!-- CONTROLS CONTAINER -->
+    <div class="bg-black/80 border border-[#D4AF37]/20 p-5 md:p-8 rounded-lg mb-10 flex flex-col gap-6">
+      
+      <!-- 1. Category Switch Tabs (Dynamic list containing link-outs to reload this page with another category) -->
+      <div id="changer-collection-section">
+        <span class="block text-[#D4AF37] text-xs uppercase tracking-[1.5px] font-sans mb-3 font-semibold font-medium">Changer de Collection</span>
+        <div class="flex flex-wrap gap-2" id="catalog-category-tabs">
+          <button class="filter-btn active px-4 py-2 border border-[#D4AF37]/20 text-[#A39E93] hover:text-[#D4AF37] rounded font-serif text-[14px] cursor-pointer" data-category="all">Toutes les pièces</button>
+        </div>
+      </div>
+
+      <!-- 2. Sort by Price & Search input & Checkbox flags -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <!-- Text search -->
+        <div class="md:col-span-5 relative">
+          <span class="block text-[11px] uppercase tracking-[1px] text-[#A39E93] font-semibold mb-1.5">Rechercher une pièce</span>
+          <input type="text" id="catalog-search" placeholder="Nom, modèle, référence..." class="w-full bg-black border border-[#D4AF37]/20 text-[#FAF7F2] font-serif px-4 py-2.5 rounded text-sm focus:outline-none focus:border-[#D4AF37]/80 duration-200">
+        </div>
+
+        <!-- Price Sort dropdown -->
+        <div class="md:col-span-3">
+          <span class="block text-[11px] uppercase tracking-[1px] text-[#A39E93] font-semibold mb-1.5">Trier par Prix</span>
+          <select id="catalog-price-sort" class="w-full bg-black border border-[#D4AF37]/20 text-[#FAF7F2] font-serif px-4 py-2.5 rounded text-sm focus:outline-none focus:border-[#D4AF37]/80 duration-200 cursor-pointer">
+            <option value="none">Aucun classement</option>
+            <option value="low-to-high">Prix : Ordre croissant</option>
+            <option value="high-to-low">Prix : Ordre décroissant</option>
+          </select>
+        </div>
+
+        <!-- Filter flag Checkboxes -->
+        <div class="md:col-span-4 flex flex-row gap-6 mt-4 md:mt-4.5 justify-start md:justify-end">
+          <label class="flex items-center gap-2 text-xs uppercase tracking-[1px] text-[#A39E93] font-sans cursor-pointer hover:text-white duration-200">
+            <input type="checkbox" id="catalog-new-only" class="w-4 h-4 accent-[#D4AF37] cursor-pointer bg-black border border-[#D4AF37]/20 rounded">
+            <span>Nouveautés</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs uppercase tracking-[1px] text-[#A39E93] font-sans cursor-pointer hover:text-white duration-200">
+            <input type="checkbox" id="catalog-featured-only" class="w-4 h-4 accent-[#D4AF37] cursor-pointer bg-black border border-[#D4AF37]/20 rounded">
+            <span>Vedettes (★)</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN EXCLUSIVE GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 min-h-[300px]" id="catalog-main-grid">
+      <div class="col-span-full text-center py-20 italic text-[#A39E93]">Chargement de la collection exclusive...</div>
+    </div>
+
+    <!-- LUXURY PAGINATION CONTROLLER -->
+    <div id="catalog-pagination-container" class="mt-12 flex justify-center items-center gap-4 border-t border-[#D4AF37]/10 pt-8 font-serif" style="user-select: none;">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- LUXURY FOOTER INFO (matches index.html style exactly for brand unified layout) -->
+  <footer id="contact" class="bg-[#0b0b0b] border-t border-[#D4AF37]/15">
+    <div class="max-w-7xl mx-auto px-[5%] py-16 grid grid-cols-1 md:grid-cols-3 gap-12 text-serif">
+      <div class="md:col-span-2">
+        <span class="font-display text-2xl text-[#D4AF37] leading-[1.3] block mb-5">CRYSTAL MAHMOUZ</span>
+        <p class="text-[15px] text-[#A39E93] leading-relaxed max-w-[550px]">L'alliance de la lumière et du cristal. Nous sélectionneurs méticuleusement des pièces d'éclairage haut de gamme et d'ornements artistiques pour élever vos intérieurs au rang d'œuvre d'art au Maroc et à l'international.</p>
+      </div>
+      <div>
+        <span class="font-display text-lg text-[#D4AF37] block mb-5">Nous Contacter</span>
+        <ul class="space-y-3.5 text-sm text-white/80">
+          <li class="flex items-center gap-2">📞 <span>Showroom : +212 5 28 84 00 00</span></li>
+          <li class="flex items-center gap-2">💬 <a href="https://wa.me/212600000000" target="_blank" class="hover:text-[#D4AF37]">Direct WhatsApp : +212 6 00 00 00 00</a></li>
+          <li class="flex items-center gap-2">✉ <a href="mailto:contact@crystalmahmouz.ma" class="hover:text-[#D4AF37]">contact@crystalmahmouz.ma</a></li>
+          <li class="flex items-center gap-2">📍 <span>6 Rue, Quartier Souk Lhed, Agadir</span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="bg-black/95 py-6 px-[5%] border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-xs text-[#555] gap-4">
+      <p>© 2026 Crystal Mahmouz — Tous droits réservés. L'art du luminaire de prestige</p>
+      <div class="flex gap-4">
+        <a href="https://facebook.com" target="_blank" class="opacity-50 hover:opacity-100 transition-opacity"><img class="w-6 h-6 rounded-full" src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="FB"></a>
+        <a href="https://instagram.com" target="_blank" class="opacity-50 hover:opacity-100 transition-opacity"><img class="w-6 h-6 rounded-full" src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="IG"></a>
+        <a href="https://tiktok.com" target="_blank" class="opacity-50 hover:opacity-100 transition-opacity"><img class="w-6 h-6 rounded-full invert font-semibold" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" style="width: 24px; height: 24px;"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="fixed z-[100] right-[22px] bottom-[22px] w-[58px] h-[58px] bg-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 duration-300" href="https://wa.me/212600000000" target="_blank" rel="noopener">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-9 h-9">
+  </a>
+
+  <!-- SCRIPT FOR EXCLUSIVE CATEGORY INTERACTIVE RENDERING -->
+  <script type="module">
+    import { loadProducts, getProductCardHTML, getAllCategories, getCategoriesConfig } from './app.js';
+
+    // Global variables
+    let productsList = [];
+    let activeCategory = 'all';
+    let filteredList = [];
+    
+    // Filters States
+    let searchTerm = '';
+    let priceSort = 'none';
+    let newFlag = false;
+    let featuredFlag = false;
+
+    // Pagination Limit State
+    const ITEMS_PER_PAGE = 9; // Display 9 luxury cards per page
+    let currentPage = 1;
+
+    async function initCategoryPage() {
+      // 1. Fetch raw products
+      productsList = await loadProducts();
+
+      // 2. Parse active category query ?cat=...
+      const urlParams = new URLSearchParams(window.location.search);
+      const catParam = urlParams.get('cat');
+      if (catParam) {
+        activeCategory = catParam.trim().toLowerCase();
+      }
+
+      // Hide the "Changer de Collection" header block if viewing a specific category
+      const changerSec = document.getElementById('changer-collection-section');
+      if (changerSec) {
+        if (activeCategory !== 'all') {
+          changerSec.style.display = 'none';
+        } else {
+          changerSec.style.display = 'block';
+        }
+      }
+
+      // 3. Render categories pill buttons container
+      setupCategoryPills();
+
+      // 4. Set custom titles and description banners
+      updateBanners();
+
+      // 5. Render products grid list
+      applyFiltersAndRender();
+
+      // 6. Bind standard event elements listeners
+      setupInteractiveListeners();
+    }
+
+    function setupCategoryPills() {
+      const container = document.getElementById('catalog-category-tabs');
+      if (!container) return;
+
+      const categories = getAllCategories(productsList);
+      
+      const isAllActive = activeCategory === 'all';
+      let html = `<a href="categorie.html?cat=all" class="filter-btn px-4 py-2 border border-[#D4AF37]/20 text-[#A39E93] hover:text-[#D4AF37] rounded font-serif text-[14px] ${isAllActive ? 'bg-[#D4AF37] text-black border-[#D4AF37]' : ''}">Toutes les pièces</a>`;
+
+      categories.forEach(cat => {
+        const isCurrent = activeCategory === cat.key;
+        html += `<a href="categorie.html?cat=${cat.key}" class="filter-btn px-4 py-2 border border-[#D4AF37]/20 text-[#A39E93] hover:text-[#D4AF37] rounded font-serif text-[14px] ${isCurrent ? 'bg-[#D4AF37] text-black border-[#D4AF37]' : ''}">${cat.label}</a>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function updateBanners() {
+      const titleEl = document.getElementById('cat-title');
+      const breadEl = document.getElementById('cat-breadcrumbs');
+      const descEl = document.getElementById('cat-description');
+
+      const configMap = getCategoriesConfig();
+      const currentLabel = activeCategory === 'all' ? 'Toutes les Créations' : (configMap[activeCategory] || activeCategory.toUpperCase());
+
+      if (titleEl) {
+        titleEl.textContent = currentLabel;
+      }
+
+      if (breadEl) {
+        breadEl.textContent = activeCategory === 'all' ? 'Catalogue Prestige' : `Collection · ${currentLabel}`;
+      }
+
+      // Detailed design subtitles
+      const descMap = {
+        'all': 'Explorez la totalité de notre showroom réunissant luminaires d\'art, théières artisanales brodées à l\'or, et meubles exclusifs.',
+        'lustres': 'Une collection impériale mariant cristal d\'Ourika haut de gamme et bronze étincelant façonné entièrement à la main par nos maîtres d\'art.',
+        'suspensions': 'Illuminations architecturales suspendues, moucharabiehs fins à effet d\'ombres tamisées incroyables.',
+        'lampadaires': 'Lampadaires sur pied majestueux et flambeaux en laiton martelé élevant les coins et boudoirs royaux.',
+        'berrads': 'Berrads traditionnels d\'Agadir gravés de ciselage fassi avec incrustations scintillantes d\'or fin.',
+        'verres': 'Prestigieux verres à thé dorés à l\'or chaud, peints à main levée pour de somptueuses cérémonies d\'hospitalité.',
+        'sucriers': 'Sucriers ornementaux ciselés et dômes de nacre, parfaits accompagnements d\'accueil traditionnels.',
+        'tableaux': 'Tableaux arabesques et panneaux sculptés en relief, miroirs d\'ombres et œuvres raffinées de cèdre.',
+        'miroirs': 'Miroirs d\'apparat imposants formés de feuilles d\'or martelées ou de zelliges étincelants.',
+        'horloges': 'Horloges squelettes, astrolabes gravés et pendules mécaniques sculptées en marbre et bronze.'
+      };
+
+      if (descEl) {
+        descEl.textContent = descMap[activeCategory] || `Découvrez notre collection d'exception de ${currentLabel} exclusifs façonnés minutieusement par nos artisans.`;
+      }
+    }
+
+    function applyFiltersAndRender() {
+      // Step A: filtering source array
+      let list = [...productsList];
+
+      // Category match filter
+      if (activeCategory !== 'all') {
+        list = list.filter(p => p.categorie && p.categorie.toLowerCase() === activeCategory);
+      }
+
+      // Search keyword filter
+      if (searchTerm) {
+        const query = searchTerm.toLowerCase();
+        list = list.filter(p => 
+          p.nom.toLowerCase().includes(query) ||
+          (p.reference || p.id).toLowerCase().includes(query) ||
+          (p.description || '').toLowerCase().includes(query)
+        );
+      }
+
+      // Flags filters
+      if (newFlag) {
+        list = list.filter(p => p.nouveau);
+      }
+      if (featuredFlag) {
+        list = list.filter(p => p.vedette);
+      }
+
+      // Price Sorterm Sorting
+      if (priceSort === 'low-to-high') {
+        list.sort((a,b) => Number(a.prix) - Number(b.prix));
+      } else if (priceSort === 'high-to-low') {
+        list.sort((a,b) => Number(b.prix) - Number(a.prix));
+      }
+
+      filteredList = list;
+
+      // Step B: paginating
+      const totalPages = Math.ceil(filteredList.length / ITEMS_PER_PAGE);
+      if (currentPage > totalPages) {
+        currentPage = 1;
+      }
+
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      const endIndex = startIndex + ITEMS_PER_PAGE;
+      const pagedList = filteredList.slice(startIndex, endIndex);
+
+      // Step C: Render lists
+      const grid = document.getElementById('catalog-main-grid');
+      const paginContainer = document.getElementById('catalog-pagination-container');
+
+      if (!grid) return;
+
+      if (pagedList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-24 italic text-[#A39E93] border border-dashed border-[#D4AF37]/15 rounded-xl">
+            <span class="text-3xl block mb-2">💎</span>
+            Aucun chef-d'œuvre disponible ne correspond à ces sélections ou mot-clé.<br>
+            <span class="text-xs mt-2 block opacity-75">Essayez d'élargir vos termes ou de décocher des filtres.</span>
+          </div>`;
+        if (paginContainer) paginContainer.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = pagedList.map(p => getProductCardHTML(p, { isGrid: true })).join('');
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const container = document.getElementById('catalog-pagination-container');
+      if (!container) return;
+
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      
+      // Prev arrow
+      html += `
+        <button class="px-3.5 py-1.5 border border-[#D4AF37]/25 text-[#D4AF37] hover:bg-[#D4AF37]/15 rounded disabled:opacity-20 disabled:pointer-events-none cursor-pointer duration-200" 
+                onclick="window.changePage(${currentPage - 1})" 
+                ${currentPage === 1 ? 'disabled' : ''}>❮</button>
+      `;
+
+      // Numbers
+      for (let i = 1; i <= totalPages; i++) {
+        const isActive = i === currentPage;
+        html += `
+          <button class="w-[38px] h-[38px] border ${isActive ? 'bg-[#D4AF37] border-[#D4AF37] text-black font-semibold' : 'border-white/10 text-[#A39E93] hover:border-[#D4AF37] hover:text-[#D4AF37]' } rounded cursor-pointer duration-200" 
+                  onclick="window.changePage(${i})">${i}</button>
+        `;
+      }
+
+      // Next arrow
+      html += `
+        <button class="px-3.5 py-1.5 border border-[#D4AF37]/25 text-[#D4AF37] hover:bg-[#D4AF37]/15 rounded disabled:opacity-20 disabled:pointer-events-none cursor-pointer duration-200" 
+                onclick="window.changePage(${currentPage + 1})" 
+                ${currentPage === totalPages ? 'disabled' : ''}>❯</button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    window.changePage = function(page) {
+      currentPage = page;
+      applyFiltersAndRender();
+      // Scroll smoothly to grid container
+      const bannerSection = document.getElementById('catalog-search');
+      if (bannerSection) {
+        bannerSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    function setupInteractiveListeners() {
+      // Search input
+      const sBox = document.getElementById('catalog-search');
+      if (sBox) {
+        sBox.value = searchTerm;
+        sBox.addEventListener('input', (e) => {
+          searchTerm = e.target.value.trim();
+          currentPage = 1;
+          applyFiltersAndRender();
+        });
+      }
+
+      // Price sort select dropdown
+      const dSort = document.getElementById('catalog-price-sort');
+      if (dSort) {
+        dSort.value = priceSort;
+        dSort.addEventListener('change', (e) => {
+          priceSort = e.target.value;
+          currentPage = 1;
+          applyFiltersAndRender();
+        });
+      }
+
+      // NewOnly Checkbox
+      const checkNew = document.getElementById('catalog-new-only');
+      if (checkNew) {
+        checkNew.checked = newFlag;
+        checkNew.addEventListener('change', (e) => {
+          newFlag = e.target.checked;
+          currentPage = 1;
+          applyFiltersAndRender();
+        });
+      }
+
+      // FeaturedOnly Checkbox
+      const checkFeat = document.getElementById('catalog-featured-only');
+      if (checkFeat) {
+        checkFeat.checked = featuredFlag;
+        checkFeat.addEventListener('change', (e) => {
+          featuredFlag = e.target.checked;
+          currentPage = 1;
+          applyFiltersAndRender();
+        });
+      }
+    }
+
+    // Bootstrap invocation
+    initCategoryPage();
+  </script>
+</body>
+</html>

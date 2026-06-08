@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRYSTAL MAHMOUZ — Luminaire de Luxe & Lustres en Cristal à Agadir, Maroc</title>
+  <meta name="description" content="CRYSTAL MAHMOUZ — Showroom de prestige à Agadir. Collection exclusive de luminaires haut de gamme, lustres en cristal de luxe, appliques et suspensions d'exception au Maroc.">
+  <meta name="keywords" content="luminaire de luxe Agadir, lustre en cristal Maroc, luminaire prestige Agadir, éclairage luxe Maroc, suspension design Agadir, décoration de luxe Maroc, boutique luminaires Agadir, Crystal Mahmouz, artisan électricien Maroc, luxe Agadir">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://crystalmahmouz.ma/">
+  
+  <!-- Identity & Favicon Icon of Crystal Mahmouz -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- Open Graph / Facebook & WhatsApp Rich Share Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://crystalmahmouz.ma/">
+  <meta property="og:title" content="CRYSTAL MAHMOUZ — Luminaire de Luxe & Lustres de Prestige à Agadir">
+  <meta property="og:description" content="Sublimez vos villas et ryads avec des luminaires d'exception en cristal and des créations de prestige livrées partout au Maroc.">
+  <meta property="og:image" content="https://www.panaviz.com/wp-content/uploads/046.jpg">
+
+  <!-- Local Business Schema JSON-LD (Google Local SEO Structured Data) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Crystal Mahmouz",
+      "image": "https://www.panaviz.com/wp-content/uploads/046.jpg",
+      "@id": "https://crystalmahmouz.ma/#business",
+      "url": "https://crystalmahmouz.ma/",
+      "telephone": "+212528840000",
+      "priceRange": "$$$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6 Rue, Quartier Souk Lhed",
+        "addressLocality": "Agadir",
+        "addressRegion": "Souss-Massa",
+        "postalCode": "80000",
+        "addressCountry": "MA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 30.4130,
+        "longitude": -9.5800
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "19:00"
+      },
+      "sameAs": [
+        "https://facebook.com",
+        "https://instagram.com",
+        "https://tiktok.com"
+      ]
+    }
+  </script>
+  
+  <script>
+    // Safeguard window/self/globalThis.fetch from read-only getter environment polyfill crashes
+    (function() {
+      try {
+        var pf = window.fetch || Window.prototype.fetch;
+        var descriptor = {
+          get: function() { return pf; },
+          set: function(v) { pf = v; },
+          configurable: true,
+          enumerable: true
+        };
+        try { Object.defineProperty(Window.prototype, 'fetch', descriptor); } catch(e) {}
+        try { Object.defineProperty(window, 'fetch', descriptor); } catch(e) {}
+        try { Object.defineProperty(self, 'fetch', descriptor); } catch(e) {}
+        try { if (typeof globalThis !== 'undefined') Object.defineProperty(globalThis, 'fetch', descriptor); } catch(e) {}
+      } catch (err) {
+        console.warn("Fetch patch warning:", err);
+      }
+    })();
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind support via CDN for seamless zero-install deployment on GitHub Pages or local preview on port 8000 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#D4AF37',
+            'gold-light': '#F3E5AB',
+            'gold-dim': 'rgba(212, 175, 55, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    .hero-bg-prestige {
+      background-image: url('https://i.ibb.co/N2h3DpTs/moroccan-tea-bright-1780848148529.jpg');
+    }
+    /* Custom Luxury Variables */
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dim: rgba(212,175,55,0.15);
+      --black: #080808;
+      --surface: rgba(18,18,18,0.96);
+      --surface-card: #121212;
+      --text: #F5F2EB;
+      --text-muted: #A39E93;
+      --radius: 8px;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* Traditional Custom Styles preserved for Luxury aesthetics */
+    .section-line {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 8px auto 36px;
+    }
+    
+    .nav-search input::placeholder { color: var(--text-muted); }
+
+    /* Custom Scrollbar for Luxury feels */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 3px;
+    }
+    
+    .carousel-wrap { position: relative; }
+    .carousel {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 4px 20px;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .arrow-btn {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px;
+      background: var(--gold);
+      border: none;
+      border-radius: 50%;
+      color: #111;
+      font-size: 18px;
+      cursor: pointer;
+      z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .3s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.6);
+    }
+    .arrow-btn:hover { background: var(--gold-light); transform: translateY(-50%) scale(1.08); }
+    .arrow-btn.left { left: -16px; }
+    .arrow-btn.right { right: -16px; }
+
+    /* Filter Controls Specific Styling */
+    .filter-btn {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .filter-btn.active {
+      background-color: var(--gold);
+      color: #0c0c0c !important;
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+<body class="selection:bg-[#D4AF37]/30 selection:text-[#F3E5AB]">
+
+  <!-- NAVIGATION -->
+  <nav class="fixed top-0 left-0 right-0 z-[150] bg-black/90 backdrop-blur-xl border-b border-[#D4AF37]/20 px-[5%] h-16 flex items-center justify-between transition-colors">
+    <a href="index.html" class="font-normal text-[21px] tracking-[4px] text-[#D4AF37] no-underline font-['Playfair_Display']">CRYSTAL MAHMOUZ</a>
+    
+    <div class="hidden lg:flex items-center gap-7">
+      <a href="#catalogue" class="text-xs uppercase tracking-[2px] text-[#A39E93] hover:text-[#D4AF37] transition-colors">Découvrir</a>
+      <a href="categorie.html?cat=all" class="text-xs uppercase tracking-[2px] text-[#A39E93] hover:text-[#D4AF37] transition-colors">Le Catalogue</a>
+      <a href="#contact" class="text-xs uppercase tracking-[2px] text-[#A39E93] hover:text-[#D4AF37] transition-colors">Contact</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="admin.html" class="text-[11px] uppercase tracking-[1.5px] border border-white/20 text-[#A39E93] hover:text-white px-3 py-1.5 rounded">Admin</a>
+      <a href="categorie.html?cat=all" class="text-xs uppercase tracking-[1.5px] text-[#D4AF37] border border-[#D4AF37]/20 px-4 py-2 hover:bg-[#D4AF37]/10 rounded flex items-center gap-2">
+        <span>✦</span> Collection Prestige
+      </a>
+    </div>
+  </nav>
+
+  <!-- SEARCH OVERLAY -->
+  <div id="search-results" class="hidden fixed inset-0 z-[140] bg-[#080808]/98 backdrop-blur-md pt-24 px-[5%] pb-10 overflow-y-auto">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between border-b border-[#D4AF37]/20 pb-4 mb-8">
+        <h2 id="search-title" class="font-['Playfair_Display'] text-[24px] text-[#D4AF37]">Résultats de recherche</h2>
+        <button class="text-xs tracking-[2px] uppercase text-[#A39E93] hover:text-[#D4AF37] cursor-pointer" onclick="window.closeSearch()">Fermer [Esc]</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="search-grid"></div>
+    </div>
+  </div>
+
+  <!-- HERO BANNER -->
+  <section class="h-screen relative flex items-center justify-center text-center hero-bg-prestige bg-cover bg-center bg-no-repeat">
+    <div class="absolute inset-0 bg-black/25 bg-gradient-to-t from-[#080808]/80 via-black/15 to-transparent"></div>
+    <div class="relative z-10 px-5 max-w-4xl">
+      <span class="text-[11px] tracking-[6px] uppercase text-[#D4AF37] block mb-5 font-semibold animate-pulse drop-shadow-md">Agadir · Maroc · Éclairage de Prestige</span>
+      <h1 class="font-['Playfair_Display'] text-[55px] md:text-[84px] leading-[1.05] tracking-[4px] text-white font-normal mb-1 drop-shadow-lg">CRYSTAL<br><span class="text-[#D4AF37] drop-shadow-md">MAHMOUZ</span></h1>
+      <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent mx-auto my-7"></div>
+      <p class="text-xl md:text-2xl text-[#f5f1e6] italic font-normal tracking-[1.5px] mb-8 drop-shadow-[0_3px_6px_rgba(0,0,0,0.9)]">Luxury Lighting & High-End Interior Decoration</p>
+      <a href="categorie.html?cat=all" class="inline-block bg-[#D4AF37] text-black border border-[#D4AF37] font-['Playfair_Display'] text-xs font-semibold uppercase tracking-[3px] py-4.5 px-11 hover:bg-transparent hover:text-[#D4AF37] transition-all rounded-[2px] shadow-lg shadow-black/30" style="letter-spacing: 3px;">Consulter le Catalogue</a>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHT CATEGORIES NAV BAR -->
+  <div id="catalogue" class="sticky top-16 z-50 bg-[#0c0c0c]/95 border-b border-[#D4AF37]/15 py-4 px-[5%] flex justify-start lg:justify-center gap-2.5 overflow-x-auto scrollbar-none">
+    <a href="#nouveautes" class="flex-shrink-0 border border-[#D4AF37]/25 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">✦ Nouveautés</a>
+    <a href="#sec-lustres" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Lustres</a>
+    <a href="#sec-suspensions" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Suspensions</a>
+    <a href="#sec-lampadaires" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Lampadaires</a>
+    <a href="#sec-berrads" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Berrads</a>
+    <a href="#sec-verres" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Verres</a>
+    <a href="#sec-sucriers" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Sucriers</a>
+    <a href="#sec-tableaux" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Tableaux</a>
+    <a href="#sec-miroirs" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Miroirs</a>
+    <a href="#sec-horloges" class="flex-shrink-0 border border-[#D4AF37]/20 text-[#A39E93] text-xs uppercase tracking-[1px] py-2 px-5 rounded-full hover:border-[#D4AF37] hover:text-[#D4AF37] transition-all">Horloges</a>
+  </div>
+
+  <!-- NOUVEAUTÉS -->
+  <section id="nouveautes" class="py-16 px-[5%] bg-[#0a0a0a]">
+    <h2 class="font-['Playfair_Display'] text-[28px] md:text-[36px] text-[#D4AF37] text-center font-normal">Nouveautés</h2>
+    <div class="section-line"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto" id="nouveautes-grid">
+      <div class="col-span-full text-center py-10 italic text-[#A39E93] text-[15px]">Chargement des nouveautés…</div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC CATEGORY CAROUSELS CONTAINER -->
+  <div id="dynamic-carousels-container"></div>
+
+
+  <!-- SHOWROOM SECTION -->
+  <section class="py-16 px-[5%] max-w-7xl mx-auto">
+    <h2 class="font-['Playfair_Display'] text-[24px] text-[#D4AF37] text-center font-normal mb-8">Notre Showroom Principal — Agadir</h2>
+    <div class="overflow-hidden rounded-xl border border-[#D4AF37]/20 h-[380px]">
+      <iframe src="https://maps.google.com/maps?q=agadir+souk+lhed&t=&z=14&ie=UTF8&iwloc=&output=embed" class="w-full h-full border-none" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- CONTACT AND FOOTER INFO -->
+  <footer id="contact" class="bg-[#0b0b0b] border-t border-[#D4AF37]/15">
+    <div class="max-w-7xl mx-auto px-[5%] py-16 grid grid-cols-1 md:grid-cols-3 gap-12 text-serif">
+      <div class="md:col-span-2">
+        <span class="font-['Playfair_Display'] text-2xl text-[#D4AF37] leading-[1.3] block mb-5">CRYSTAL MAHMOUZ</span>
+        <p class="text-[15px] text-[#A39E93] leading-relaxed max-w-[550px]">L'alliance de la lumière et du cristal. Nous sélectionneurs méticuleusement des pièces d'éclairage haut de gamme et d'ornements artistiques pour élever vos intérieurs au rang d'œuvre d'art au Maroc et à l'international.</p>
+      </div>
+      <div>
+        <span class="font-['Playfair_Display'] text-lg text-[#D4AF37] block mb-5">Nous Contacter</span>
+        <ul class="space-y-3.5 text-sm text-white/80">
+          <li class="flex items-center gap-2">📞 <span>Showroom : +212 5 28 84 00 00</span></li>
+          <li class="flex items-center gap-2">💬 <a href="https://wa.me/212600000000" target="_blank" class="hover:text-[#D4AF37]">Direct WhatsApp : +212 6 00 00 00 00</a></li>
+          <li class="flex items-center gap-2">✉ <a href="mailto:contact@crystalmahmouz.ma" class="hover:text-[#D4AF37]">contact@crystalmahmouz.ma</a></li>
+          <li class="flex items-center gap-2">📍 <span>6 Rue, Quartier Souk Lhed, Agadir</span></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="bg-black/95 py-6 px-[5%] border-t border-white/5 flex flex-col md:flex-row items-center justify-between text-xs text-[#555] gap-4">
+      <p>© 2026 Crystal Mahmouz — Tous droits réservés. L'art de la haute orfèvrerie & du luminaire de prestige.<a href="admin.html" class="hover:text-[#555] transition-colors"></a></p>
+      <div class="flex gap-4 mr-16 md:mr-36">
+        <a href="https://facebook.com" target="_blank" class="opacity-50 hover:opacity-100 transition-opacity"><img class="w-6 h-6 rounded-full" src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="FB"></a>
+        <a href="https://instagram.com" target="_blank" class="opacity-50 hover:opacity-100 transition-opacity"><img class="w-6 h-6 rounded-full" src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="IG"></a>
+        <a href="https://tiktok.com" target="_blank" class="opacity-50 hover:opacity-100 transition-opacity"><img class="w-6 h-6 rounded-full invert" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" style="width: 24px; height: 24px;"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a class="fixed z-[100] right-[22px] bottom-[22px] w-[58px] h-[58px] bg-white rounded-full flex items-center justify-center shadow-2xl transition-transform hover:scale-110 duration-300" href="https://wa.me/212600000000" target="_blank" rel="noopener">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-9 h-9">
+  </a>
+
+  <script type="module">
+    import { loadProducts, initIndexUI, querySearch, getProductCardHTML, getAllCategories } from './app.js';
+
+    // Hook search globally so HTML trigger inputs access it
+    window.handleSearchHook = function(keyword) {
+      querySearch(keyword);
+    };
+
+    // Slides the carousel
+    window.slideCarousel = function(id, offset) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollBy({ left: offset, behavior: 'smooth' });
+      }
+    };
+
+    // Simple Devise submission
+    window.submitQuoteForm = function() {
+      const nameStr = document.getElementById('d-nom').value.trim();
+      const telStr = document.getElementById('d-tel').value.trim();
+      const mMsg = document.getElementById('d-msg').value.trim();
+      if (!nameStr || !telStr) {
+        alert('Veuillez remplir votre nom et votre numéro de téléphone pour que notre équipe puisse vous joindre.');
+        return;
+      }
+      document.getElementById('devis-form').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    };
+
+    // ==========================================
+    // INDEX PAGES LIGHT AND FAST INIT
+    // ==========================================
+    async function bootstrap() {
+      // Load products state
+      const prods = await loadProducts();
+      
+      // Setup highlighting Index sliders
+      initIndexUI();
+    }
+
+    // Keep state references available in background
+    loadProducts().then((p) => {
+      window.productsCacheHack = p;
+      bootstrap();
+    });
+  </script>
+</body>
+</html>

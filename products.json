@@ -1,0 +1,920 @@
+[
+  {
+    "id": "LUST-CR-001",
+    "nom": "Lustre Impérial 'Majesté d'Agadir'",
+    "reference": "LUST-AG-01",
+    "prix": 34000,
+    "categorie": "lustres",
+    "description": "Lustre sculptural d'une opulence digne des plus grands palais d'Agadir, paré de cristaux dorés et de bronze ciselé.",
+    "images": [
+      "https://images.unsplash.com/photo-1513506003901-1e6a35082bf5?w=800&q=80",
+      "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1513506003901-1e6a35082bf5?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "LUST-CR-002",
+    "nom": "Lustre d'Apparat 'Bahia Royal'",
+    "reference": "LUST-BA-02",
+    "prix": 28500,
+    "categorie": "lustres",
+    "description": "Inspiré des dentelles architecturales andalouses, ce lustre royal diffuse une lumière féerique en rosaces d'or.",
+    "images": [
+      "https://images.unsplash.com/photo-1543248939-ff40856f65d4?w=800&q=80",
+      "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=800&q=80",
+      "https://images.unsplash.com/photo-1571238052771-c6e35627d337?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1543248939-ff40856f65d4?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "LUST-CR-003",
+    "nom": "Lustre Coupole 'Ottoman Royal'",
+    "reference": "LUST-OT-03",
+    "prix": 42000,
+    "categorie": "lustres",
+    "description": "Suspension dôme monumentale en filigrane de bronze doré, sertie de perles de cristal de roche taillées main.",
+    "images": [
+      "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=800&q=80",
+      "https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=800&q=80",
+      "https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "LUST-CR-004",
+    "nom": "Lustre Cascade 'Moorish Glow'",
+    "reference": "LUST-MO-04",
+    "prix": 49000,
+    "categorie": "lustres",
+    "description": "Une cascade poétique combinant ambre chaud marocain et cristal pur biseauté sur monture de laiton brossé.",
+    "images": [
+      "https://images.unsplash.com/photo-1571238052771-c6e35627d337?w=800&q=80",
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80",
+      "https://images.unsplash.com/photo-1563298723-dcfebaa392e3?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1571238052771-c6e35627d337?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "LUST-CR-005",
+    "nom": "Lustre Couronne 'Etoile de l'Atlas'",
+    "reference": "LUST-AT-05",
+    "prix": 19500,
+    "categorie": "lustres",
+    "description": "Couronne octogonale sertie d'arabesques en relief, parfait pour un éclat enveloppant au-dessus d'un salon traditionnel.",
+    "images": [
+      "https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=800&q=80",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80",
+      "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "LUST-CR-006",
+    "nom": "Lustre Palais 'Palais Glaoui'",
+    "reference": "LUST-GL-06",
+    "prix": 58000,
+    "categorie": "lustres",
+    "description": "Chef-d'œuvre impérial mariant le cristal soufflé bouche et une structure dorée martelée d'arabesques.",
+    "images": [
+      "https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=800&q=80",
+      "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&q=80",
+      "https://images.unsplash.com/photo-1500137595357-8f371426ab5a?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "SUSP-CR-001",
+    "nom": "Suspension Lanterne 'Riad Chérif'",
+    "reference": "SUSP-RC-01",
+    "prix": 7400,
+    "categorie": "suspensions",
+    "description": "Lanterne fine gravée et moucharabieh en cuivre lourd, diffusant une lumière royale tamisée d'une immense délicatesse.",
+    "images": [
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80",
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80",
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "SUSP-CR-002",
+    "nom": "Suspension Trio 'Médina Spark'",
+    "reference": "SUSP-MS-02",
+    "prix": 11500,
+    "categorie": "suspensions",
+    "description": "Harmonie de 3 cylindres en laiton martelé artisanal avec abat-jour de verre soufflé, aux reflets dorés chauds.",
+    "images": [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80",
+      "https://images.unsplash.com/photo-1494438639946-1ebd1d2038b5?w=800&q=80",
+      "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "SUSP-CR-003",
+    "nom": "Suspension 'Oasis de Nacre'",
+    "reference": "SUSP-ON-03",
+    "prix": 9200,
+    "categorie": "suspensions",
+    "description": "Coupole florale ornée de tuiles de nacre blanche irisée d'Essaouira et ourlée de fins liserés de bronze doré.",
+    "images": [
+      "https://images.unsplash.com/photo-1563298723-dcfebaa392e3?w=800&q=80",
+      "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&q=80",
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1563298723-dcfebaa392e3?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "SUSP-CR-004",
+    "nom": "Suspension Globe 'Sahara Twilight'",
+    "reference": "SUSP-ST-04",
+    "prix": 13900,
+    "categorie": "suspensions",
+    "description": "Globe parfait en verre de Murano teinté ambre, entouré d'une résille géométrique inspirée des moucharabiehs de l'Ourika.",
+    "images": [
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80",
+      "https://images.unsplash.com/photo-1562601579-599dec55bad7?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "SUSP-CR-005",
+    "nom": "Suspension Goutte 'Zalagh'",
+    "reference": "SUSP-ZA-05",
+    "prix": 8800,
+    "categorie": "suspensions",
+    "description": "Splendide luminaire en forme de larme ornée de facettes de cristal étincelantes et connecteurs plaqués or rose.",
+    "images": [
+      "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=800&q=80",
+      "https://images.unsplash.com/photo-1590601397290-00fafb8ac3a4?w=800&q=80",
+      "https://images.unsplash.com/photo-1556881286-fc6915169721?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "SUSP-CR-006",
+    "nom": "Suspension 'Cocon Sabra Or'",
+    "reference": "SUSP-CO-06",
+    "prix": 10500,
+    "categorie": "suspensions",
+    "description": "Un mariage d'artisanat pur : fils de soie végétale de cactus (Sabra) tendus sur structure ornée de pampilles de cristal.",
+    "images": [
+      "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&q=80",
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800&q=80",
+      "https://images.unsplash.com/photo-1527030280862-64139fbe04ca?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "LAMP-CR-001",
+    "nom": "Lampadaire 'Atlas Royal'",
+    "reference": "LAMP-AR-01",
+    "prix": 14500,
+    "categorie": "lampadaires",
+    "description": "Pied en marbre impérial de l'Atlas verdoyant et mât en bronze sculpté main habillé de soie sauvage brodée d'or.",
+    "images": [
+      "https://images.unsplash.com/photo-1500137595357-8f371426ab5a?w=800&q=80",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
+      "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1500137595357-8f371426ab5a?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "LAMP-CR-002",
+    "nom": "Lampadaire 'Nomade d'Essaouira'",
+    "reference": "LAMP-NE-02",
+    "prix": 11200,
+    "categorie": "lampadaires",
+    "description": "Mât d'une pureté rare en bois de thuya d'Essaouira ciré à la main, rehaussé de colliers de bronze dorés.",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80",
+      "https://images.unsplash.com/photo-1518972619539-79238b78a4fe?w=800&q=80",
+      "https://images.unsplash.com/photo-1577983072945-4a00be5cbe98?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "LAMP-CR-003",
+    "nom": "Lampadaire 'Palme d'Or'",
+    "reference": "LAMP-PO-03",
+    "prix": 19800,
+    "categorie": "lampadaires",
+    "description": "Sculpture d'apparat représentant des palmes dorées enfermant des sphères haut de gamme en opaline sablée.",
+    "images": [
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80",
+      "https://images.unsplash.com/photo-1573108724029-4c465a1f0367?w=800&q=80",
+      "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "LAMP-CR-004",
+    "nom": "Lampadaire 'Zellige Illuminé'",
+    "reference": "LAMP-ZI-04",
+    "prix": 13900,
+    "categorie": "lampadaires",
+    "description": "Colonne majestueuse dotée d'une résille d'acier doré reprenant l'envolée d'une rosace de zellige impérial.",
+    "images": [
+      "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80",
+      "https://images.unsplash.com/photo-1545048702-79362596cdc9?w=800&q=80",
+      "https://images.unsplash.com/photo-1582211594533-268fdf3ece0a?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "LAMP-CR-005",
+    "nom": "Lampadaire 'Arche Andalouse'",
+    "reference": "LAMP-AA-05",
+    "prix": 16500,
+    "categorie": "lampadaires",
+    "description": "Courbe grandiose en acier brossé doré imitant le galbe des voûtes mauresques. Socle lourd en granite verni.",
+    "images": [
+      "https://images.unsplash.com/photo-1494438639946-1ebd1d2038b5?w=800&q=80",
+      "https://images.unsplash.com/photo-1549887534-1541e9326642?w=800&q=80",
+      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1494438639946-1ebd1d2038b5?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "LAMP-CR-006",
+    "nom": "Lampadaire 'Dune d'Agate'",
+    "reference": "LAMP-DA-06",
+    "prix": 18500,
+    "categorie": "lampadaires",
+    "description": "Spectaculaire empilement de disques polis d'agate d'Agadir translucides entourant un fin tube en or sablé.",
+    "images": [
+      "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80",
+      "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=800&q=80",
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "BERR-MC-001",
+    "nom": "Berrad Royal 'Plume de Fès'",
+    "reference": "BERR-PF-01",
+    "prix": 14500,
+    "categorie": "berrads",
+    "description": "Théière rituelle d'art (Berrad) sculptée d'une gravure florale impériale par nos maîtres dinandiers fassis.",
+    "images": [
+      "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&q=80",
+      "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80",
+      "https://images.unsplash.com/photo-1622372738946-62e0fcfd5113?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "BERR-MC-002",
+    "nom": "Berrad 'Moorish Heritage'",
+    "reference": "BERR-MH-02",
+    "prix": 19500,
+    "categorie": "berrads",
+    "description": "Orfèvrerie en argent pur patiné à la main, anse enroulée de cuir cousu main et sommet orné d'une perle de nacre.",
+    "images": [
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80",
+      "https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=80",
+      "https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "BERR-MC-003",
+    "nom": "Berrad Somptueux 'Sultan'",
+    "reference": "BERR-SU-03",
+    "prix": 24000,
+    "categorie": "berrads",
+    "description": "Alliage d'argent lourd et d'or fin gravé de damiers mérinides. Une pièce d'un faste exceptionnel.",
+    "images": [
+      "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80",
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80",
+      "https://images.unsplash.com/photo-1617806118233-18e1db207fc6?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "BERR-MC-004",
+    "nom": "Berrad d’Honneur 'Dar El Bacha'",
+    "reference": "BERR-DB-04",
+    "prix": 16800,
+    "categorie": "berrads",
+    "description": "Théière traditionnelle en cuivre rouge lourd martelé, dotée d'une touche d'ambre gris incrustée au couvercle.",
+    "images": [
+      "https://images.unsplash.com/photo-1562601579-599dec55bad7?w=800&q=80",
+      "https://images.unsplash.com/photo-1593085260707-5377ba340975?w=800&q=80",
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1562601579-599dec55bad7?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "BERR-MC-005",
+    "nom": "Berrad Précieux 'Lapis Ourika'",
+    "reference": "BERR-LO-05",
+    "prix": 29000,
+    "categorie": "berrads",
+    "description": "Théière exclusive rehaussée de pierres fines de lapis-lazuli serties sur un socle d'or blanc poli.",
+    "images": [
+      "https://images.unsplash.com/photo-1590601397290-00fafb8ac3a4?w=800&q=80",
+      "https://images.unsplash.com/photo-1563808620-3367bfe99fb2?w=800&q=80",
+      "https://images.unsplash.com/photo-1524484478789-0cee6d50ffcd?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1590601397290-00fafb8ac3a4?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "BERR-MC-006",
+    "nom": "Berrad Design 'Ligne Atlas'",
+    "reference": "BERR-LA-06",
+    "prix": 11000,
+    "categorie": "berrads",
+    "description": "Alliance contemporaine et brute : corps moderne en maillechort argenté et anse sculptée en bois précieux de thuya.",
+    "images": [
+      "https://images.unsplash.com/photo-1556881286-fc6915169721?w=800&q=80",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80",
+      "https://images.unsplash.com/photo-1563861826100-9cb868fdab1e?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1556881286-fc6915169721?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "VERR-CR-001",
+    "nom": "Service 6 Verres 'Royaux de Fès'",
+    "reference": "VERR-RF-01",
+    "prix": 4800,
+    "categorie": "verres",
+    "description": "Six verres en cristal majestueux ciselés de dentelle d'or fin 24k reprenant l'ornementation fassie historique.",
+    "images": [
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800&q=80",
+      "https://images.unsplash.com/photo-1504221507732-5246c045949b?w=800&q=80",
+      "https://images.unsplash.com/photo-1513506003901-1e6a35082bf5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "VERR-CR-002",
+    "nom": "Verres à Thé 'Bleu Majorelle'",
+    "reference": "VERR-BM-02",
+    "prix": 5200,
+    "categorie": "verres",
+    "description": "Set d'exception coloré du célèbre bleu Majorelle, rehaussé de fresques arabesques dépolies translucides.",
+    "images": [
+      "https://images.unsplash.com/photo-1527030280862-64139fbe04ca?w=800&q=80",
+      "https://images.unsplash.com/photo-1543248939-ff40856f65d4?w=800&q=80",
+      "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1527030280862-64139fbe04ca?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "VERR-CR-003",
+    "nom": "Gobelets Kristall 'Sahara Sparkle'",
+    "reference": "VERR-SS-03",
+    "prix": 6200,
+    "categorie": "verres",
+    "description": "Gobelets d'exception en cristal lourd, parsemés de flocons d'or et d'ambre piégés sous le verre soufflé.",
+    "images": [
+      "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80",
+      "https://images.unsplash.com/photo-1571238052771-c6e35627d337?w=800&q=80",
+      "https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "VERR-CR-004",
+    "nom": "Carafe Prestige et Gobelets",
+    "reference": "VERR-CP-04",
+    "prix": 9500,
+    "categorie": "verres",
+    "description": "Une aiguière magistrale flanquée de quatre gobelets en cristal améthyste impérial gravés à la molette d'or.",
+    "images": [
+      "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80",
+      "https://images.unsplash.com/photo-1481277542470-605612bd2d61?w=800&q=80",
+      "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "VERR-CR-005",
+    "nom": "Flûtes Cristallines 'Atlas Green'",
+    "reference": "VERR-AG-05",
+    "prix": 4300,
+    "categorie": "verres",
+    "description": "Set de 6 verres de cristal d'un vert forêt d'Atlas somptueux, drapés d'une broderie d'argent ciselée.",
+    "images": [
+      "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=800&q=80",
+      "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=800&q=80",
+      "https://images.unsplash.com/photo-1563298723-dcfebaa392e3?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "VERR-CR-006",
+    "nom": "Service 'Cérémonie Mogador'",
+    "reference": "VERR-CM-06",
+    "prix": 7500,
+    "categorie": "verres",
+    "description": "Pichet et 6 verres gravés d'azurites, présentés dans un coffret doublé de velours impérial vert.",
+    "images": [
+      "https://images.unsplash.com/photo-1555529633-0bd2223ba31e?w=800&q=80",
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800&q=80",
+      "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1555529633-0bd2223ba31e?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "SUCR-CR-001",
+    "nom": "Sucrier d’Exception 'Bronze & Or 24k'",
+    "reference": "SUCR-BO-01",
+    "prix": 6200,
+    "categorie": "sucriers",
+    "description": "Sucrier massif d'apparat en cristal pur de Bohême coiffé d'un dôme en bronze ciselé doré à l'or 24 carats.",
+    "images": [
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
+      "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?w=800&q=80",
+      "https://images.unsplash.com/photo-1500137595357-8f371426ab5a?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "SUCR-CR-002",
+    "nom": "Boîte à Sucre 'Nacre de l'Atlas'",
+    "reference": "SUCR-NA-02",
+    "prix": 4500,
+    "categorie": "sucriers",
+    "description": "Boîte de prestige en ébène de thuya et mosaïques de nacre sauvage nacrée d'Essaouira.",
+    "images": [
+      "https://images.unsplash.com/photo-1577983072945-4a00be5cbe98?w=800&q=80",
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80",
+      "https://images.unsplash.com/photo-1618220179428-22790b461013?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1577983072945-4a00be5cbe98?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "SUCR-CR-003",
+    "nom": "Sucrier Princier 'Bleu Majorelle'",
+    "reference": "SUCR-BM-03",
+    "prix": 3800,
+    "categorie": "sucriers",
+    "description": "Faïence raffinée bleue de Fès ornée d'arabesques royales et bouton de couvercle sculpté en lys.",
+    "images": [
+      "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=800&q=80",
+      "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=800&q=80",
+      "https://images.unsplash.com/photo-1494438639946-1ebd1d2038b5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "SUCR-CR-004",
+    "nom": "Sucrier Royal 'Taza Chrome'",
+    "reference": "SUCR-TC-04",
+    "prix": 8300,
+    "categorie": "sucriers",
+    "description": "Sucrier d'art reposant sur 3 pieds d'argent massifs ciselés aux motifs des palais mérinides.",
+    "images": [
+      "https://images.unsplash.com/photo-1545048702-79362596cdc9?w=800&q=80",
+      "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80",
+      "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1545048702-79362596cdc9?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "SUCR-CR-005",
+    "nom": "Sucrier 'Ambre Saharien'",
+    "reference": "SUCR-AS-05",
+    "prix": 5600,
+    "categorie": "sucriers",
+    "description": "Ciselé dans un bloc de cristal teinté d'ambre chaud, poignée sculptée en rose des sables.",
+    "images": [
+      "https://images.unsplash.com/photo-1573108724029-4c465a1f0367?w=800&q=80",
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800&q=80",
+      "https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1573108724029-4c465a1f0367?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "SUCR-CR-006",
+    "nom": "Sucrier d'Art 'Palais Imperial'",
+    "reference": "SUCR-PI-06",
+    "prix": 11500,
+    "categorie": "sucriers",
+    "description": "Pièce numérotée en cristal lourd et cerclage floral d'or blanc, livrée dans son coffret cuir.",
+    "images": [
+      "https://images.unsplash.com/photo-1518972619539-79238b78a4fe?w=800&q=80",
+      "https://images.unsplash.com/photo-1562601579-599dec55bad7?w=800&q=80",
+      "https://images.unsplash.com/photo-1590601397290-00fafb8ac3a4?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1518972619539-79238b78a4fe?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "TABL-CR-001",
+    "nom": "Tableau Crystal 'Relief d'Atlas'",
+    "reference": "TABL-RA-01",
+    "prix": 12000,
+    "categorie": "tableaux",
+    "description": "Toile contemporaine intégrant des éclats de quartz d'Agadir rétroéclairés offrant d'hypnotiques reflets dorés.",
+    "images": [
+      "https://images.unsplash.com/photo-1582211594533-268fdf3ece0a?w=800&q=80",
+      "https://images.unsplash.com/photo-1556881286-fc6915169721?w=800&q=80",
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1582211594533-268fdf3ece0a?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "TABL-CR-002",
+    "nom": "Triptyque 'Dunes d'Or Fin'",
+    "reference": "TABL-DO-02",
+    "prix": 24500,
+    "categorie": "tableaux",
+    "description": "Trois châssis associant stuc plâtré andalou, feuille d'or brossée et paillettes cristallines.",
+    "images": [
+      "https://images.unsplash.com/photo-1549887534-1541e9326642?w=800&q=80",
+      "https://images.unsplash.com/photo-1527030280862-64139fbe04ca?w=800&q=80",
+      "https://images.unsplash.com/photo-1574926053821-79c5e338a933?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1549887534-1541e9326642?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "TABL-CR-003",
+    "nom": "Calligraphie 'Koutoubia Imperial'",
+    "reference": "TABL-KI-03",
+    "prix": 16500,
+    "categorie": "tableaux",
+    "description": "Calligraphie arabe brodée de fils d'or pur sur drap de satin noir, encadrée sous verre royale invisible.",
+    "images": [
+      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80",
+      "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80",
+      "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "TABL-CR-004",
+    "nom": "Fresque Cristalline 'Zellige'",
+    "reference": "TABL-ZC-04",
+    "prix": 19500,
+    "categorie": "tableaux",
+    "description": "Tableau composé de thousands d'éclats de calcite formant les figures géométriques du zellige d'art.",
+    "images": [
+      "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=800&q=80",
+      "https://images.unsplash.com/photo-1555529633-0bd2223ba31e?w=800&q=80",
+      "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "TABL-CR-005",
+    "nom": "Tableau 'Porte Bab Mansour'",
+    "reference": "TABL-BM-05",
+    "prix": 14000,
+    "categorie": "tableaux",
+    "description": "Composition abstraite s'inspirant de Meknès, agrémentée de touches d'argent pur oxydé.",
+    "images": [
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80",
+      "https://images.unsplash.com/photo-1577983072945-4a00be5cbe98?w=800&q=80",
+      "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "TABL-CR-006",
+    "nom": "Labyrinthe d'Ombres 'Médina'",
+    "reference": "TABL-LM-06",
+    "prix": 22000,
+    "categorie": "tableaux",
+    "description": "Panneau décoratif en moucharabieh gravé sablé, rétroéclairé par un halo chaud translucide.",
+    "images": [
+      "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80",
+      "https://images.unsplash.com/photo-1545048702-79362596cdc9?w=800&q=80",
+      "https://images.unsplash.com/photo-1573108724029-4c465a1f0367?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "MIRO-CR-001",
+    "nom": "Miroir Soleil 'Majestic Sun'",
+    "reference": "MIRO-MS-01",
+    "prix": 19500,
+    "categorie": "miroirs",
+    "description": "Miroir d'apparat majestueux bordé de rayons dorés sculptés à la feuille d'or brossée par nos doreurs d'art.",
+    "images": [
+      "https://images.unsplash.com/photo-1622372738946-62e0fcfd5113?w=800&q=80",
+      "https://images.unsplash.com/photo-1518972619539-79238b78a4fe?w=800&q=80",
+      "https://images.unsplash.com/photo-1582211594533-268fdf3ece0a?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1622372738946-62e0fcfd5113?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "MIRO-CR-002",
+    "nom": "Miroir 'Andalusian Arch'",
+    "reference": "MIRO-AA-02",
+    "prix": 22800,
+    "categorie": "miroirs",
+    "description": "Grand miroir d'entrée biseauté reprenant les lignes d'une voûte andalouse, serti de bronze poli.",
+    "images": [
+      "https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=80",
+      "https://images.unsplash.com/photo-1549887534-1541e9326642?w=800&q=80",
+      "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "MIRO-CR-003",
+    "nom": "Miroir 'Moucharabieh d'Or'",
+    "reference": "MIRO-MO-03",
+    "prix": 15400,
+    "categorie": "miroirs",
+    "description": "Glace de prestige encadrée d'une fine moulure de laiton brossé ornée de découpes de moucharabieh fassi.",
+    "images": [
+      "https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=800&q=80",
+      "https://images.unsplash.com/photo-1605721911519-3dfeb3be25e7?w=800&q=80",
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "MIRO-CR-004",
+    "nom": "Miroir 'Zellige Octogonal'",
+    "reference": "MIRO-ZO-04",
+    "prix": 13900,
+    "categorie": "miroirs",
+    "description": "Cadre formé d'une incroyable marqueterie de miroirs de couleur bronze figurant une rosace royale.",
+    "images": [
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80",
+      "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=800&q=80",
+      "https://images.unsplash.com/photo-1622372738946-62e0fcfd5113?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "MIRO-CR-005",
+    "nom": "Miroir Monumental 'Palais Bahia'",
+    "reference": "MIRO-PB-05",
+    "prix": 32000,
+    "categorie": "miroirs",
+    "description": "Miroir de 2m20 en bois noble de cèdre sculpté de frises géométriques, doré à la feuille.",
+    "images": [
+      "https://images.unsplash.com/photo-1617806118233-18e1db207fc6?w=800&q=80",
+      "https://images.unsplash.com/photo-1615874959474-d609969a20ed?w=800&q=80",
+      "https://images.unsplash.com/photo-1506806732259-39c2d0268443?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1617806118233-18e1db207fc6?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "MIRO-CR-006",
+    "nom": "Miroir Oval 'Atlas Pearl'",
+    "reference": "MIRO-AP-06",
+    "prix": 17200,
+    "categorie": "miroirs",
+    "description": "Lignes épurées rehaussées d'une bordure de perles de cristal bleu Majorelle et de nacre polie.",
+    "images": [
+      "https://images.unsplash.com/photo-1593085260707-5377ba340975?w=800&q=80",
+      "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80",
+      "https://images.unsplash.com/photo-1617806118233-18e1db207fc6?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1593085260707-5377ba340975?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  },
+  {
+    "id": "HORL-CR-001",
+    "nom": "Horloge Squelette 'Or & Bronze'",
+    "reference": "HORL-OB-01",
+    "prix": 28000,
+    "categorie": "horloges",
+    "description": "Pendule mécanique d'exception révélant son rouage en laiton doré sous dôme de cristal d'Ourika.",
+    "images": [
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&q=80",
+      "https://images.unsplash.com/photo-1593085260707-5377ba340975?w=800&q=80",
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&q=80",
+    "date": "2026-06-01",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "HORL-CR-002",
+    "nom": "Astrolabe 'Horloge de Ciel'",
+    "reference": "HORL-AS-02",
+    "prix": 19800,
+    "categorie": "horloges",
+    "description": "Inspirée des astrolabes royaux des mérinides, cadran noir gravé et aiguilles dorées ciselées.",
+    "images": [
+      "https://images.unsplash.com/photo-1563808620-3367bfe99fb2?w=800&q=80",
+      "https://images.unsplash.com/photo-1524484478789-0cee6d50ffcd?w=800&q=80",
+      "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1563808620-3367bfe99fb2?w=800&q=80",
+    "date": "2026-06-02",
+    "vedette": true,
+    "nouveau": true
+  },
+  {
+    "id": "HORL-CR-003",
+    "nom": "Horloge 'Nacre Tempo'",
+    "reference": "HORL-NT-03",
+    "prix": 12500,
+    "categorie": "horloges",
+    "description": "Horloge murale majestueuse pavée de tesselles de nacre irisées et aiguilles en fil d'or blanc.",
+    "images": [
+      "https://images.unsplash.com/photo-1524484478789-0cee6d50ffcd?w=800&q=80",
+      "https://images.unsplash.com/photo-1563808620-3367bfe99fb2?w=800&q=80",
+      "https://images.unsplash.com/photo-1524484478789-0cee6d50ffcd?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1524484478789-0cee6d50ffcd?w=800&q=80",
+    "date": "2026-06-03",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "HORL-CR-004",
+    "nom": "Pendule 'Sultanate Majestic'",
+    "reference": "HORL-SM-04",
+    "prix": 31500,
+    "categorie": "horloges",
+    "description": "Pendule d'apparat en faïence verte émaillée de Fès, cannelée de bronzes d'ornement dorés.",
+    "images": [
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80",
+      "https://images.unsplash.com/photo-1563861826100-9cb868fdab1e?w=800&q=80",
+      "https://images.unsplash.com/photo-1504221507732-5246c045949b?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80",
+    "date": "2026-06-04",
+    "vedette": false,
+    "nouveau": false
+  },
+  {
+    "id": "HORL-CR-005",
+    "nom": "Horloge 'Atlas Peak Design'",
+    "reference": "HORL-AP-05",
+    "prix": 14000,
+    "categorie": "horloges",
+    "description": "Cercle pur de marbre noir d'Agadir fendu d'un trait incandescent en laiton poli plaqué or 18k.",
+    "images": [
+      "https://images.unsplash.com/photo-1563861826100-9cb868fdab1e?w=800&q=80",
+      "https://images.unsplash.com/photo-1504221507732-5246c045949b?w=800&q=80",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1563861826100-9cb868fdab1e?w=800&q=80",
+    "date": "2026-06-05",
+    "vedette": false,
+    "nouveau": true
+  },
+  {
+    "id": "HORL-CR-006",
+    "nom": "Horloge 'Touareg Cedar Wood'",
+    "reference": "HORL-TC-06",
+    "prix": 16500,
+    "categorie": "horloges",
+    "description": "Support sculpté géométrique en cèdre brut de l'Atlas encadrant un cadran minimal d'or sablé.",
+    "images": [
+      "https://images.unsplash.com/photo-1504221507732-5246c045949b?w=800&q=80",
+      "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80",
+      "https://images.unsplash.com/photo-1563861826100-9cb868fdab1e?w=800&q=80"
+    ],
+    "image": "https://images.unsplash.com/photo-1504221507732-5246c045949b?w=800&q=80",
+    "date": "2026-06-06",
+    "vedette": true,
+    "nouveau": false
+  }
+]
